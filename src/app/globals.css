@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #b8b562;
+    overflow: hidden;
+    height: 100dvh;
+    width: 100dvw;
+  }
+
+  /* Allow scrolling inside app screens */
+  .app-screen {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Custom scrollbar for app screens */
+  .app-screen::-webkit-scrollbar {
+    width: 4px;
+  }
+  .app-screen::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .app-screen::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  /* Device glass effect for screen */
+  .device-glass {
+    background: rgba(245, 245, 240, 0.98);
+    backdrop-filter: blur(20px);
+  }
+
+  /* Icon press effect */
+  .icon-pressable {
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .icon-pressable:active {
+    transform: scale(0.88);
+  }
+
+  /* Status bar blur */
+  .status-bar-blur {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
