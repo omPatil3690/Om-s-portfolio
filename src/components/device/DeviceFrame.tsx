@@ -30,7 +30,7 @@ function RealisticEarth() {
             `,
           }}
         >
-          {/* Continents & Landmass Shading (Emerald / Khaki continents) */}
+          {/* Continents & Landmass Shading */}
           <div
             className="absolute inset-0 opacity-75 mix-blend-overlay"
             style={{
@@ -42,7 +42,7 @@ function RealisticEarth() {
             }}
           />
 
-          {/* Realistic Swirling White Cloud Belts */}
+          {/* Swirling White Cloud Belts */}
           <div
             className="absolute inset-0 opacity-70 mix-blend-screen"
             style={{
@@ -55,7 +55,7 @@ function RealisticEarth() {
             }}
           />
 
-          {/* Deep Shadow Terminator (Night side of the planet) */}
+          {/* Deep Shadow Terminator */}
           <div
             className="absolute inset-0"
             style={{
@@ -159,7 +159,7 @@ function KioskTablet() {
               }}
             />
 
-            {/* Glowing Shooting Star / Cosmic Streak in Distance */}
+            {/* Glowing Shooting Star */}
             <div
               className="absolute top-20 left-[15%] w-48 h-[1px] rotate-[-25deg] opacity-40 pointer-events-none"
               style={{
@@ -167,7 +167,7 @@ function KioskTablet() {
               }}
             />
 
-            {/* Distant Space Station Orbit Telemetry Ring */}
+            {/* Orbital Arc */}
             <div
               className="absolute -top-32 left-1/2 -translate-x-1/2 w-[1200px] h-[500px] rounded-[100%] border border-sky-500/10 pointer-events-none"
               style={{
@@ -179,32 +179,23 @@ function KioskTablet() {
           {/* High-Fidelity Earth */}
           <RealisticEarth />
 
-          {/* Modern Warm Desk Table with Distinct Edge Contrast */}
+          {/* Modern Desk Table Surface */}
           <div
-            className="absolute left-0 right-0 bottom-0 h-[38%] pointer-events-none z-10"
+            className="absolute left-0 right-0 bottom-0 h-[32%] pointer-events-none z-10"
             style={{
               background: 'linear-gradient(to bottom, #2c2522 0%, #1e1917 25%, #120e0d 100%)',
               boxShadow: '0 -25px 60px rgba(0, 0, 0, 0.95), inset 0 2px 3px rgba(255, 255, 255, 0.18)',
               borderTop: '1px solid rgba(251, 191, 36, 0.25)',
             }}
           >
-            {/* Warm Edge Reflection Line on Table */}
+            {/* Table Specular Reflection */}
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-200/40 to-transparent" />
 
-            {/* Cyan Ambient Monitor Under-Glow on Table Surface */}
+            {/* Ambient Cyan Glow Under Monitor */}
             <div
-              className="absolute top-0 left-1/2 -translate-x-1/2 w-[850px] h-[90px] pointer-events-none opacity-50 blur-2xl"
+              className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[100px] pointer-events-none opacity-50 blur-2xl"
               style={{
-                background: 'radial-gradient(ellipse at 50% 0%, rgba(34, 211, 238, 0.4) 0%, transparent 70%)',
-              }}
-            />
-
-            {/* Subtle Desk Texture / Desk Mat Silhouette */}
-            <div
-              className="absolute top-6 left-1/2 -translate-x-1/2 w-[920px] max-w-[90vw] h-[220px] rounded-2xl opacity-20 border border-white/10 pointer-events-none"
-              style={{
-                background: '#0a0a0c',
-                boxShadow: 'inset 0 0 20px rgba(0,0,0,0.8)',
+                background: 'radial-gradient(ellipse at 50% 0%, rgba(34, 211, 238, 0.45) 0%, transparent 70%)',
               }}
             />
           </div>
@@ -227,22 +218,20 @@ function KioskTablet() {
         </div>
       )}
 
-      {/* ─── BIG COMPUTER MONITOR (DISTINCT HIGH-CONTRAST CHASSIS) ─── */}
-      <div className={`relative flex flex-col items-center z-20 transition-all duration-300 ${isFullscreen ? 'w-full h-full' : 'pb-2 sm:pb-6'}`}>
+      {/* ─── BIG COMPUTER MONITOR (STRICTLY CONSISTENT SIZING) ─── */}
+      <div className={`relative flex flex-col items-center z-20 ${isFullscreen ? 'w-full h-full' : 'pb-2 sm:pb-5'}`}>
         <div className={`relative flex items-center ${isFullscreen ? 'w-full h-full' : ''}`}>
-          {/* Main Monitor Housing — Distinct Metallic Slate / Silver Edge Accent */}
+          {/* Main Monitor Outer Housing */}
           <div
-            className={`relative overflow-hidden flex flex-col transition-all duration-300 ${
+            className={`relative overflow-hidden flex flex-col ${
               isFullscreen
                 ? 'w-full h-full rounded-none p-0 bg-transparent'
-                : 'rounded-[18px] sm:rounded-[26px] p-2.5 sm:p-3.5 md:p-[16px]'
+                : 'rounded-[18px] sm:rounded-[26px] p-2.5 sm:p-3.5 md:p-[14px]'
             }`}
             style={{
-              width: isFullscreen ? '100vw' : undefined,
-              height: isFullscreen ? '100vh' : undefined,
-              maxWidth: isFullscreen ? '100vw' : 'min(1160px, 96vw)',
-              maxHeight: isFullscreen ? '100vh' : 'min(720px, 86vh)',
-              // DISTINCT METALLIC FINISH TO PREVENT BLENDING
+              // STRICT CONSISTENT WIDE MONITOR DIMENSIONS
+              width: isFullscreen ? '100vw' : 'min(1240px, 95vw)',
+              height: isFullscreen ? '100vh' : 'min(760px, 86vh)',
               backgroundColor: isFullscreen ? 'transparent' : '#232734',
               backgroundImage: isFullscreen ? 'none' : 'linear-gradient(145deg, #2a2f3e 0%, #1c202c 50%, #151822 100%)',
               border: isFullscreen ? 'none' : '1.5px solid rgba(147, 197, 253, 0.3)',
@@ -256,9 +245,9 @@ function KioskTablet() {
               `,
             }}
           >
-            {/* Screen Inner Display with Crisp Inset Bezel */}
+            {/* Screen Inner Display: Strictly 100% width and 100% height */}
             <div
-              className={`relative w-full h-full flex flex-col overflow-hidden transition-all duration-300 ${
+              className={`relative w-full h-full flex flex-col overflow-hidden ${
                 isFullscreen ? 'rounded-none' : 'rounded-[8px] sm:rounded-[12px]'
               } ${darkMode ? 'bg-slate-900 text-white' : 'bg-[#ffffff] text-text-primary'}`}
               style={{
@@ -267,18 +256,20 @@ function KioskTablet() {
               }}
             >
               {!openApp ? (
-                <div className="flex flex-col h-full animate-fade-in">
+                <div className="w-full h-full flex flex-col animate-fade-in overflow-hidden">
                   <StatusBar />
                   <HomeScreen onOpenApp={handleOpenApp} />
                   <NavBar />
                 </div>
               ) : (
-                <AppScreen sectionId={openApp} onClose={handleCloseApp} />
+                <div className="w-full h-full flex flex-col overflow-hidden">
+                  <AppScreen sectionId={openApp} onClose={handleCloseApp} />
+                </div>
               )}
             </div>
           </div>
 
-          {/* Magnetic Card Reader / Module Dongle on right side with Metallic Accent */}
+          {/* Magnetic Card Reader / Module Dongle on right side */}
           {!isFullscreen && (
             <div
               className="hidden sm:flex flex-col justify-center -ml-1 z-10"
@@ -300,24 +291,22 @@ function KioskTablet() {
           )}
         </div>
 
-        {/* Heavy Duty Metallic Monitor Stand Resting on the Desk */}
+        {/* Heavy Duty Monitor Stand */}
         {!isFullscreen && (
           <div className="relative flex flex-col items-center -mt-1 z-[-1]">
-            {/* Stand Arm / Neck */}
             <div
               style={{
                 width: '120px',
-                height: '46px',
+                height: '44px',
                 background: 'linear-gradient(to bottom, #333a4c 0%, #1a1e28 100%)',
                 clipPath: 'polygon(18% 0%, 82% 0%, 94% 100%, 6% 100%)',
                 boxShadow: '0 15px 25px rgba(0,0,0,0.9)',
                 borderTop: '1px solid rgba(255,255,255,0.25)',
               }}
             />
-            {/* Base Footing Placed Directly on the Desk */}
             <div
               style={{
-                width: '250px',
+                width: '260px',
                 height: '14px',
                 background: 'linear-gradient(to bottom, #3b4256 0%, #1d212b 100%)',
                 borderRadius: '4px',

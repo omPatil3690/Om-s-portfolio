@@ -45,29 +45,39 @@ export default function AppScreen({ sectionId, onClose }: AppScreenProps) {
   if (!SectionComponent) return null
 
   return (
-    <div className="flex flex-col h-full animate-slide-up">
+    <div className="w-full h-full flex flex-col overflow-hidden animate-slide-up">
       <StatusBar />
 
       {/* App header bar */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-white border-b border-black/5 flex-shrink-0">
-        <div className="flex items-center gap-2.5">
-          {/* Mini icon */}
-          <div className={`w-7 h-7 rounded-lg bg-gradient-to-br ${appMeta?.bgColor || 'from-slate-700 to-slate-900'} flex items-center justify-center text-sm shadow-sm`}>
+      <div className="flex items-center justify-between px-5 sm:px-8 py-3 bg-white/95 dark:bg-slate-800/95 border-b border-black/5 dark:border-white/10 flex-shrink-0">
+        <div className="flex items-center gap-3">
+          {/* App icon badge */}
+          <div className={`w-8 h-8 rounded-xl bg-gradient-to-br ${appMeta?.bgColor || 'from-slate-700 to-slate-900'} flex items-center justify-center text-base shadow-sm border border-white/20`}>
             {appMeta?.emoji || '📱'}
           </div>
           <div>
-            <p className="text-sm font-semibold text-text-primary leading-tight">{appMeta?.label}</p>
-            <p className="text-[10px] text-text-muted font-mono leading-tight">{appMeta?.description}</p>
+            <p className="text-sm sm:text-base font-bold text-inherit leading-tight">{appMeta?.label}</p>
+            <p className="text-[11px] sm:text-xs opacity-60 font-mono leading-tight">{appMeta?.description}</p>
           </div>
         </div>
-        {/* ID badge */}
-        <span className="text-[10px] font-mono font-semibold text-text-muted bg-black/5 px-2 py-0.5 rounded-full">
-          {appMeta?.id}
-        </span>
+
+        {/* Section ID and Quick Close Button */}
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] sm:text-xs font-mono font-semibold opacity-70 bg-black/5 dark:bg-white/10 px-2.5 py-1 rounded-full">
+            SECTION {appMeta?.id}
+          </span>
+          <button
+            onClick={onClose}
+            className="text-xs font-mono opacity-60 hover:opacity-100 bg-black/5 dark:bg-white/10 hover:bg-black/10 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+            title="Close app (or press ESC)"
+          >
+            ✕
+          </button>
+        </div>
       </div>
 
-      {/* Section content */}
-      <div className="flex-1 overflow-hidden flex flex-col bg-white">
+      {/* Section content: Fill remaining height smoothly */}
+      <div className="flex-1 w-full overflow-hidden flex flex-col bg-white dark:bg-slate-900">
         <SectionComponent />
       </div>
 
