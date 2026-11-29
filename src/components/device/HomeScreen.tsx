@@ -1,6 +1,7 @@
 'use client'
 
 import { appIcons } from '@/data/apps'
+import { sounds } from '@/lib/sounds'
 
 interface AppIconProps {
   icon: (typeof appIcons)[0]
@@ -9,9 +10,14 @@ interface AppIconProps {
 }
 
 function AppIconItem({ icon, onClick, index }: AppIconProps) {
+  const handleClick = () => {
+    sounds.playTap()
+    onClick(icon.section)
+  }
+
   return (
     <button
-      onClick={() => onClick(icon.section)}
+      onClick={handleClick}
       className="flex flex-col items-center gap-2 group icon-pressable outline-none focus:scale-105 transition-transform"
       style={{ animationDelay: `${index * 30}ms` }}
       aria-label={`Open ${icon.label}`}

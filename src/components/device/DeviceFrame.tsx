@@ -1,32 +1,63 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import StatusBar from '@/components/device/StatusBar'
 import NavBar from '@/components/device/NavBar'
 import HomeScreen from '@/components/device/HomeScreen'
 import AppScreen from '@/components/device/AppScreen'
+import { sounds } from '@/lib/sounds'
+import { SystemSettingsProvider, useSystemSettings } from '@/context/SystemSettingsContext'
 
-// ─── Device Frame (Tablet / Kiosk Style) ──────────────────────────────────────
-export default function DeviceFrame() {
+// ─── Inner Kiosk Controller ───────────────────────────────────────────────────
+function KioskTablet() {
   const [openApp, setOpenApp] = useState<string | null>(null)
+  const { currentWallpaper, soundEffects, setSoundEffects, deviceBrightness, darkMode } = useSystemSettings()
+
+  const handleOpenApp = (sectionId: string) => {
+    if (soundEffects) sounds.playOpen()
+    setOpenApp(sectionId)
+  }
+
+  const handleCloseApp = () => {
+    if (soundEffects) sounds.playBack()
+    setOpenApp(null)
+  }
+
+  const handleToggleSound = () => {
+    const next = !soundEffects
+    setSoundEffects(next)
+    if (next) sounds.playTap()
+  }
+
+  // Keyboard navigation support: 'Escape' or 'Backspace' closes active app
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || (e.key === 'Backspace' && !['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName))) {
+        if (openApp) {
+          handleCloseApp()
+        }
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [openApp, soundEffects])
 
   return (
-    // Outer canvas — olive/khaki background
     <div
-      className="fixed inset-0 flex items-center justify-center overflow-hidden select-none p-4 md:p-8"
+      className="fixed inset-0 flex items-center justify-center overflow-hidden select-none p-4 md:p-8 transition-colors duration-500 ease-in-out"
       style={{
-        backgroundColor: '#b8b562',
+        backgroundColor: currentWallpaper.bg,
       }}
     >
-      {/* Top Left Branding Logo (like reference image) */}
+      {/* Top Left Branding Logo */}
       <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 flex items-center gap-2">
-        <div className="border border-black/80 px-2 py-1 rounded bg-white/20 backdrop-blur-sm text-[11px] font-mono font-bold tracking-tighter text-black/80">
+        <div className="border border-black/80 px-2 py-1 rounded bg-white/20 backdrop-blur-sm text-[11px] font-mono font-bold tracking-tighter text-black/80 shadow-sm">
           OM / 3690
         </div>
       </div>
 
-      {/* Right side W. Nominee badge (like reference image) */}
-      <div className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 bg-black text-white px-2 py-3 rounded-l-md text-[9px] font-mono tracking-widest uppercase items-center [writing-mode:vertical-rl] rotate-180 z-20">
+      {/* Right side W. Nominee badge */}
+      <div className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 bg-black text-white px-2 py-3 rounded-l-md text-[9px] font-mono tracking-widest uppercase items-center [writing-mode:vertical-rl] rotate-180 z-20 shadow-lg">
         IIIT NAGPUR · CSE-AIML
       </div>
 
@@ -50,28 +81,30 @@ export default function DeviceFrame() {
               `,
             }}
           >
-            {/* Screen Inner Display */}
+            {/* Screen Inner Display with Brightness & Dark Mode adjustment */}
             <div
-              className="relative w-full h-full flex flex-col overflow-hidden"
+              className={`relative w-full h-full flex flex-col overflow-hidden transition-all duration-300 ${
+                darkMode ? 'bg-slate-900 text-white' : 'bg-[#ffffff] text-text-primary'
+              }`}
               style={{
-                backgroundColor: '#ffffff',
                 borderRadius: '8px',
                 boxShadow: 'inset 0 0 8px rgba(0, 0, 0, 0.25)',
+                filter: `brightness(${deviceBrightness}%)`,
               }}
             >
               {!openApp ? (
                 <div className="flex flex-col h-full animate-fade-in">
                   <StatusBar />
-                  <HomeScreen onOpenApp={setOpenApp} />
+                  <HomeScreen onOpenApp={handleOpenApp} />
                   <NavBar />
                 </div>
               ) : (
-                <AppScreen sectionId={openApp} onClose={() => setOpenApp(null)} />
+                <AppScreen sectionId={openApp} onClose={handleCloseApp} />
               )}
             </div>
           </div>
 
-          {/* Magnetic Card Reader / Side Dongle (authentic touch from reference) */}
+          {/* Magnetic Card Reader / Side Dongle */}
           <div
             className="hidden sm:flex flex-col justify-center -ml-1 z-10"
             style={{
@@ -83,7 +116,6 @@ export default function DeviceFrame() {
               borderLeft: '2px solid #000000',
             }}
           >
-            {/* Card slot groove */}
             <div className="w-1.5 h-16 bg-[#0a0a0a] rounded-r-sm mx-auto shadow-inner" />
           </div>
         </div>
@@ -101,10 +133,30 @@ export default function DeviceFrame() {
         />
       </div>
 
-      {/* Speaker indicator in bottom right */}
-      <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 text-black/60 hover:text-black transition-colors cursor-pointer text-sm">
-        🔊
+      {/* Interactive Speaker Toggle in bottom right */}
+      <button
+        onClick={handleToggleSound}
+        className="absolute bottom-4 right-4 md:bottom-6 md:right-6 flex items-center gap-1.5 bg-black/10 hover:bg-black/20 text-black/80 px-2.5 py-1.5 rounded-full transition-all text-xs font-mono font-medium backdrop-blur-sm cursor-pointer"
+        title={soundEffects ? 'Sound is on (Click to mute)' : 'Sound is muted (Click to unmute)'}
+      >
+        <span>{soundEffects ? '🔊' : '🔇'}</span>
+        <span className="hidden sm:inline text-[10px] uppercase tracking-wider">{soundEffects ? 'SFX ON' : 'MUTED'}</span>
+      </button>
+
+      {/* Keyboard Shortcut Hint for Desktop Users */}
+      <div className="hidden md:flex absolute bottom-4 left-6 text-[10px] font-mono text-black/40 items-center gap-1">
+        <kbd className="px-1.5 py-0.5 bg-black/10 rounded text-black/60 font-semibold text-[9px]">ESC</kbd>
+        <span>to exit app</span>
       </div>
     </div>
+  )
+}
+
+// ─── Export with Settings Context Provider ───────────────────────────────────
+export default function DeviceFrame() {
+  return (
+    <SystemSettingsProvider>
+      <KioskTablet />
+    </SystemSettingsProvider>
   )
 }

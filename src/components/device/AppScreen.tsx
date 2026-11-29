@@ -16,6 +16,7 @@ import SectionReading from '@/components/sections/SectionReading'
 import SectionResearch from '@/components/sections/SectionResearch'
 import SectionToolkit from '@/components/sections/SectionToolkit'
 import SectionContact from '@/components/sections/SectionContact'
+import SectionSettings from '@/components/sections/SectionSettings'
 
 const SECTION_MAP: Record<string, React.ComponentType> = {
   home: SectionHome,
@@ -29,6 +30,7 @@ const SECTION_MAP: Record<string, React.ComponentType> = {
   research: SectionResearch,
   toolkit: SectionToolkit,
   contact: SectionContact,
+  settings: SectionSettings,
 }
 
 interface AppScreenProps {
