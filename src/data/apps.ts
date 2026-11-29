@@ -99,4 +99,12 @@ export const appIcons: AppIcon[] = [
     section: 'contact',
     description: 'Get in touch',
   },
+  {
+    id: '11',
+    label: 'Settings',
+    emoji: '⚙️',
+    bgColor: 'from-gray-500 to-slate-800',
+    section: 'settings',
+    description: 'Wallpapers, Theme & Audio',
+  },
 ]
