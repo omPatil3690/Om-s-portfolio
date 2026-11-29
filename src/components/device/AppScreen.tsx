@@ -45,39 +45,45 @@ export default function AppScreen({ sectionId, onClose }: AppScreenProps) {
   if (!SectionComponent) return null
 
   return (
-    <div className="w-full h-full flex flex-col overflow-hidden animate-slide-up">
+    <div className="w-full h-full flex flex-col overflow-hidden bg-[#0c1017] text-slate-100 animate-slide-up">
       <StatusBar />
 
-      {/* App header bar */}
-      <div className="flex items-center justify-between px-5 sm:px-8 py-3 bg-white/95 dark:bg-slate-800/95 border-b border-black/5 dark:border-white/10 flex-shrink-0">
+      {/* Jupyter Notebook Cell Header Bar */}
+      <div className="flex items-center justify-between px-5 sm:px-8 py-3 bg-[#111622] border-b border-amber-500/20 flex-shrink-0">
         <div className="flex items-center gap-3">
-          {/* App icon badge */}
-          <div className={`w-8 h-8 rounded-xl bg-gradient-to-br ${appMeta?.bgColor || 'from-slate-700 to-slate-900'} flex items-center justify-center text-base shadow-sm border border-white/20`}>
-            {appMeta?.emoji || '📱'}
-          </div>
-          <div>
-            <p className="text-sm sm:text-base font-bold text-inherit leading-tight">{appMeta?.label}</p>
-            <p className="text-[11px] sm:text-xs opacity-60 font-mono leading-tight">{appMeta?.description}</p>
+          {/* Cell Number Prompt */}
+          <span className="text-xs font-mono font-bold text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded">
+            In [{appMeta?.id}]:
+          </span>
+
+          <div className="flex items-center gap-2">
+            <span className="text-xl">{appMeta?.emoji}</span>
+            <div>
+              <p className="text-sm sm:text-base font-bold text-amber-200 tracking-tight leading-tight">{appMeta?.label}</p>
+              <p className="text-[11px] sm:text-xs text-amber-400/60 font-mono leading-tight">{appMeta?.description}</p>
+            </div>
           </div>
         </div>
 
-        {/* Section ID and Quick Close Button */}
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] sm:text-xs font-mono font-semibold opacity-70 bg-black/5 dark:bg-white/10 px-2.5 py-1 rounded-full">
-            SECTION {appMeta?.id}
+        {/* Section Execution Badge & Close Button */}
+        <div className="flex items-center gap-2.5">
+          <span className="hidden sm:inline-block text-[10px] font-mono font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+            ● Executed in 12ms
           </span>
           <button
             onClick={onClose}
-            className="text-xs font-mono opacity-60 hover:opacity-100 bg-black/5 dark:bg-white/10 hover:bg-black/10 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
-            title="Close app (or press ESC)"
+            className="text-xs font-mono text-amber-300 hover:text-white bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+            title="Close section (or press ESC)"
           >
-            ✕
+            ✕ Close
           </button>
         </div>
       </div>
 
-      {/* Section content: Fill remaining height smoothly */}
-      <div className="flex-1 w-full overflow-hidden flex flex-col bg-white dark:bg-slate-900">
+      {/* Section Content Viewport with Notebook Left Gold Rule */}
+      <div className="flex-1 w-full overflow-hidden flex flex-col bg-[#0b0e14] relative">
+        {/* Subtle Jupyter Gold Glow Accent */}
+        <div className="absolute top-0 left-0 bottom-0 w-[2.5px] bg-gradient-to-b from-amber-400 via-amber-500 to-yellow-600 shadow-[0_0_8px_rgba(234,179,8,0.7)]" />
         <SectionComponent />
       </div>
 

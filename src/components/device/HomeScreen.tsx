@@ -18,24 +18,28 @@ function AppIconItem({ icon, onClick, index }: AppIconProps) {
   return (
     <button
       onClick={handleClick}
-      className="flex flex-col items-center gap-2 sm:gap-2.5 group icon-pressable outline-none focus:scale-105 transition-transform"
+      className="flex flex-col items-center gap-2 group icon-pressable outline-none focus:scale-105 transition-all"
       style={{ animationDelay: `${index * 25}ms` }}
       aria-label={`Open ${icon.label}`}
     >
-      {/* Icon Card (expanded proportions for large desktop/monitor format) */}
+      {/* Icon Card: Sleek Jupyter Dark Slate with Golden Inset Highlight */}
       <div
-        className={`
-          w-13 h-13 sm:w-16 sm:h-16 md:w-[70px] md:h-[70px] rounded-xl sm:rounded-2xl bg-gradient-to-br ${icon.bgColor}
-          flex items-center justify-center text-2xl sm:text-3xl md:text-4xl
-          shadow-[0_4px_14px_rgba(0,0,0,0.18)] group-hover:shadow-[0_10px_24px_rgba(0,0,0,0.3)]
-          transition-all duration-200 group-hover:scale-105 border border-white/20
-        `}
+        className="
+          w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] rounded-2xl
+          bg-gradient-to-b from-[#1c2230] to-[#0e131d]
+          flex items-center justify-center text-2xl sm:text-3xl md:text-[34px]
+          border border-amber-500/20 group-hover:border-amber-400/80
+          shadow-[0_4px_16px_rgba(0,0,0,0.4)] group-hover:shadow-[0_0_24px_rgba(234,179,8,0.35)]
+          transition-all duration-200 group-hover:scale-105 relative overflow-hidden
+        "
       >
-        {icon.emoji}
+        {/* Subtle Gold Shimmer across top border */}
+        <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent opacity-80" />
+        <span className="transform transition-transform group-hover:scale-110 duration-200">{icon.emoji}</span>
       </div>
 
       {/* Label */}
-      <span className="text-[11px] sm:text-xs md:text-[13px] font-medium text-inherit text-center leading-tight tracking-tight max-w-[75px] sm:max-w-[95px] truncate">
+      <span className="text-[11px] sm:text-xs md:text-[13px] font-mono font-medium text-amber-100/90 group-hover:text-amber-300 text-center leading-tight tracking-tight max-w-[80px] sm:max-w-[100px] truncate transition-colors">
         {icon.label}
       </span>
     </button>
@@ -48,25 +52,38 @@ interface HomeScreenProps {
 
 export default function HomeScreen({ onOpenApp }: HomeScreenProps) {
   return (
-    <div className="flex-1 flex flex-col justify-between overflow-hidden py-4 sm:py-6 px-4 sm:px-8">
-      {/* Centered Receipt / Banner Header (matching reference image) */}
-      <div className="max-w-2xl mx-auto w-full bg-white/95 dark:bg-slate-800/95 border border-black/10 dark:border-white/10 rounded-2xl p-4 sm:p-6 shadow-[0_4px_16px_rgba(0,0,0,0.06)] text-center relative overflow-hidden transition-colors">
-        <h1 className="text-lg sm:text-2xl md:text-3xl font-bold font-mono tracking-wider uppercase">
-          OMPATIL.DEV
+    <div className="flex-1 flex flex-col justify-between overflow-hidden py-4 sm:py-6 px-4 sm:px-8 bg-gradient-to-b from-[#0b0e14] via-[#0e121a] to-[#07090e]">
+      {/* Centered Jupyter Gold Notebook Interactive Header */}
+      <div className="max-w-2xl mx-auto w-full bg-[#131822]/90 border border-amber-500/30 rounded-2xl p-4 sm:p-5 shadow-[0_8px_30px_rgba(0,0,0,0.5)] text-center relative overflow-hidden backdrop-blur-md">
+        {/* Jupyter Gold Edge Glow */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent shadow-[0_0_12px_rgba(234,179,8,0.8)]" />
+
+        {/* Notebook Prompt Cell indicator */}
+        <div className="flex items-center justify-between pb-2 mb-2 border-b border-amber-500/10 text-[10px] font-mono text-amber-400/70">
+          <span className="flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+            <span>In [3690]: portfolio.initialize()</span>
+          </span>
+          <span className="text-amber-300/40 font-mono">Python 3.11 · PyTorch 2.4</span>
+        </div>
+
+        <h1 className="text-lg sm:text-2xl md:text-3xl font-extrabold font-mono tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500">
+          OM PATIL · PORTFOLIO
         </h1>
-        <p className="text-xs sm:text-sm opacity-80 font-mono tracking-wide mt-1">
-          THANK YOU FOR VISITING · CSE-AIML @ IIIT NAGPUR
+        <p className="text-xs sm:text-sm text-amber-200/80 font-mono tracking-wide mt-1">
+          B.Tech in CSE (AIML) @ IIIT Nagpur · CGPA 9.35/10 (Top 1%)
         </p>
 
-        {/* Small cursor / hand hint */}
-        <div className="mt-2 text-xs opacity-65 flex items-center justify-center gap-1.5 font-mono">
-          <span>👆</span> <span>Select an app to explore portfolio</span>
+        {/* Instruction pill */}
+        <div className="mt-2.5 inline-flex items-center gap-2 bg-amber-400/10 border border-amber-400/25 px-3 py-1 rounded-full text-[11px] font-mono text-amber-300">
+          <span>⚡</span>
+          <span>Tap any cell module below to inspect research & builds</span>
         </div>
       </div>
 
-      {/* Responsive App grid — expanded for larger monitor display */}
-      <div className="flex-1 flex items-center justify-center my-3 sm:my-6 overflow-y-auto app-screen">
-        <div className="grid grid-cols-3 min-[500px]:grid-cols-4 sm:grid-cols-6 gap-x-4 sm:gap-x-8 gap-y-4 sm:gap-y-7 max-w-4xl mx-auto items-center justify-items-center">
+      {/* App Grid — 6-column widescreen Jupyter Gold modules */}
+      <div className="flex-1 flex items-center justify-center my-3 sm:my-5 overflow-y-auto app-screen">
+        <div className="grid grid-cols-3 min-[500px]:grid-cols-4 sm:grid-cols-6 gap-x-4 sm:gap-x-8 gap-y-4 sm:gap-y-6 max-w-4xl mx-auto items-center justify-items-center">
           {appIcons.map((icon, i) => (
             <AppIconItem
               key={icon.id}
@@ -78,9 +95,11 @@ export default function HomeScreen({ onOpenApp }: HomeScreenProps) {
         </div>
       </div>
 
-      {/* Bottom status note */}
-      <div className="text-center text-[10px] sm:text-xs opacity-70 font-mono tracking-tight pb-1">
-        CGPA 9.35 · Applied AI · Multimodal Vision-Language · Federated Learning · ISRO SIH Finalist
+      {/* Bottom status note: Kernel Ready */}
+      <div className="flex items-center justify-between px-3 text-[10px] sm:text-[11px] text-amber-400/60 font-mono tracking-tight pb-0.5 border-t border-amber-500/10 pt-2">
+        <span>● Kernel: Idle (Connected)</span>
+        <span className="truncate max-w-[500px]">Multimodal Vision-Language · Federated Learning · SIH 2025 ISRO Finalist</span>
+        <span>Mem: 9.35/10 CGPA</span>
       </div>
     </div>
   )

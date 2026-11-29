@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -12,34 +12,37 @@
   }
 
   html {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #b8b562;
+    background-color: #03050c;
     overflow: hidden;
     height: 100dvh;
     width: 100dvw;
   }
 
-  /* Allow scrolling inside app screens */
+  /* Jupyter Notebook / Modern Code Scrollbar */
   .app-screen {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Custom scrollbar for app screens */
   .app-screen::-webkit-scrollbar {
-    width: 4px;
+    width: 5px;
+    height: 5px;
   }
   .app-screen::-webkit-scrollbar-track {
     background: transparent;
   }
   .app-screen::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.15);
-    border-radius: 2px;
+    background: rgba(234, 179, 8, 0.25);
+    border-radius: 4px;
+  }
+  .app-screen::-webkit-scrollbar-thumb:hover {
+    background: rgba(234, 179, 8, 0.5);
   }
 }
 
@@ -48,26 +51,32 @@
     font-family: 'JetBrains Mono', 'Courier New', monospace;
   }
 
-  /* Device glass effect for screen */
-  .device-glass {
-    background: rgba(245, 245, 240, 0.98);
-    backdrop-filter: blur(20px);
+  /* Jupyter Gold Glowing Text */
+  .text-glow-gold {
+    text-shadow: 0 0 16px rgba(234, 179, 8, 0.35);
   }
 
-  /* Icon press effect */
+  /* Notebook Cell Border Styling */
+  .notebook-cell {
+    border-left: 3px solid #eab308;
+    background: linear-gradient(135deg, rgba(254, 240, 138, 0.08) 0%, rgba(255, 255, 255, 0.6) 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  .notebook-cell-dark {
+    border-left: 3px solid #eab308;
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.06) 0%, rgba(15, 23, 42, 0.7) 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Icon Press Effect */
   .icon-pressable {
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, border-color 0.15s ease;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
   .icon-pressable:active {
-    transform: scale(0.88);
-  }
-
-  /* Status bar blur */
-  .status-bar-blur {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    transform: scale(0.92);
   }
 }

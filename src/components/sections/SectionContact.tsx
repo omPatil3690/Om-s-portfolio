@@ -12,47 +12,47 @@ export default function SectionContact() {
   }
 
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-6 space-y-5">
-      <div className="text-center pt-2">
-        <h2 className="text-base font-bold text-text-primary">Let&apos;s Connect</h2>
-        <p className="text-xs text-text-secondary mt-1 max-w-[260px] mx-auto">
-          Open to research collaborations, AI engineering roles, and discussions on multimodal / distributed AI.
+    <div className="app-screen flex-1 overflow-y-auto p-6 md:p-8 space-y-5 text-slate-200">
+      <div className="text-center pt-2 max-w-md mx-auto">
+        <h2 className="text-xl font-bold font-mono text-amber-200">In [Contact]: Let&apos;s Connect</h2>
+        <p className="text-xs text-slate-300 mt-1 font-mono leading-relaxed">
+          Open to research collaborations, AI engineering roles, and discussions on multimodal / distributed AI systems.
         </p>
       </div>
 
       {/* Direct Contact Cards */}
-      <div className="space-y-2.5">
-        <div className="bg-content-alt rounded-2xl p-3.5 border border-black/5 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">✉️</span>
+      <div className="space-y-3 max-w-2xl mx-auto">
+        <div className="bg-[#131722]/80 rounded-2xl p-4 border border-amber-500/25 flex items-center justify-between shadow-md">
+          <div className="flex items-center gap-3.5">
+            <span className="text-2xl p-2 rounded-xl bg-amber-400/10 border border-amber-400/20">✉️</span>
             <div>
-              <p className="text-[10px] font-mono text-text-muted uppercase">Email</p>
-              <a href="mailto:om.patil3690@gmail.com" className="text-xs font-semibold text-text-primary hover:text-accent font-mono">
+              <p className="text-[10px] font-mono text-amber-400/70 uppercase">Email Address</p>
+              <a href="mailto:om.patil3690@gmail.com" className="text-xs sm:text-sm font-semibold text-amber-200 hover:text-white font-mono">
                 om.patil3690@gmail.com
               </a>
             </div>
           </div>
           <button
             onClick={() => copyToClipboard('om.patil3690@gmail.com', 'email')}
-            className="text-[10px] font-mono bg-black/5 hover:bg-black/10 px-2 py-1 rounded-lg text-text-secondary transition-colors"
+            className="text-[11px] font-mono bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 px-3 py-1.5 rounded-lg text-amber-300 transition-colors cursor-pointer"
           >
             {copied === 'email' ? '✓ Copied' : 'Copy'}
           </button>
         </div>
 
-        <div className="bg-content-alt rounded-2xl p-3.5 border border-black/5 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">📞</span>
+        <div className="bg-[#131722]/80 rounded-2xl p-4 border border-amber-500/25 flex items-center justify-between shadow-md">
+          <div className="flex items-center gap-3.5">
+            <span className="text-2xl p-2 rounded-xl bg-amber-400/10 border border-amber-400/20">📞</span>
             <div>
-              <p className="text-[10px] font-mono text-text-muted uppercase">Phone</p>
-              <a href="tel:+919518774620" className="text-xs font-semibold text-text-primary hover:text-accent font-mono">
+              <p className="text-[10px] font-mono text-amber-400/70 uppercase">Direct Phone</p>
+              <a href="tel:+919518774620" className="text-xs sm:text-sm font-semibold text-amber-200 hover:text-white font-mono">
                 +91 9518774620
               </a>
             </div>
           </div>
           <button
             onClick={() => copyToClipboard('+919518774620', 'phone')}
-            className="text-[10px] font-mono bg-black/5 hover:bg-black/10 px-2 py-1 rounded-lg text-text-secondary transition-colors"
+            className="text-[11px] font-mono bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 px-3 py-1.5 rounded-lg text-amber-300 transition-colors cursor-pointer"
           >
             {copied === 'phone' ? '✓ Copied' : 'Copy'}
           </button>
@@ -60,11 +60,11 @@ export default function SectionContact() {
       </div>
 
       {/* Online Profiles */}
-      <div>
-        <p className="text-[10px] font-mono font-semibold text-text-muted uppercase tracking-widest mb-2.5">
-          Profiles & Links
+      <div className="max-w-2xl mx-auto pt-2">
+        <p className="text-[10px] font-mono font-semibold text-amber-400/80 uppercase tracking-widest mb-3">
+          Developer Profiles & Repositories
         </p>
-        <div className="grid grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-3 gap-3">
           {[
             { label: 'GitHub', href: 'https://github.com/omPatil3690', icon: '🐙', handle: '@omPatil3690' },
             { label: 'LinkedIn', href: 'https://www.linkedin.com/in/om-patil-3690', icon: '💼', handle: 'in/om-patil-3690' },
@@ -75,21 +75,21 @@ export default function SectionContact() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-content-alt rounded-2xl p-3 border border-black/5 flex flex-col items-center gap-1 hover:border-accent/30 hover:shadow-sm transition-all"
+              className="bg-[#131722]/80 rounded-2xl p-3.5 border border-amber-500/25 flex flex-col items-center gap-1.5 hover:border-amber-400/60 hover:shadow-[0_0_15px_rgba(234,179,8,0.2)] transition-all group"
             >
-              <span className="text-xl">{item.icon}</span>
-              <span className="text-[11px] font-semibold text-text-primary">{item.label}</span>
-              <span className="text-[8px] text-text-muted font-mono truncate max-w-full">{item.handle}</span>
+              <span className="text-2xl group-hover:scale-110 transition-transform">{item.icon}</span>
+              <span className="text-xs font-semibold text-amber-200 font-mono">{item.label}</span>
+              <span className="text-[9px] text-amber-400/60 font-mono truncate max-w-full">{item.handle}</span>
             </a>
           ))}
         </div>
       </div>
 
       {/* Direct Email Action Button */}
-      <div className="pt-2">
+      <div className="max-w-2xl mx-auto pt-2">
         <a
           href="mailto:om.patil3690@gmail.com?subject=Hello%20Om%20-%20From%20Portfolio"
-          className="w-full bg-text-primary text-white text-xs font-semibold py-3 rounded-xl block text-center hover:bg-black/85 active:scale-[0.98] transition-all shadow-sm"
+          className="w-full bg-gradient-to-r from-amber-400 to-yellow-500 text-black text-xs font-bold py-3.5 rounded-xl block text-center hover:from-amber-300 hover:to-yellow-400 transition-all shadow-[0_0_20px_rgba(234,179,8,0.35)] active:scale-98"
         >
           Send Email via Client →
         </a>
