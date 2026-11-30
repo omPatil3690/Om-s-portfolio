@@ -9,22 +9,22 @@ import BootSequence from '@/components/device/BootSequence'
 import { sounds } from '@/lib/sounds'
 import { SystemSettingsProvider, useSystemSettings } from '@/context/SystemSettingsContext'
 
-// ─── High-Fidelity Earth Component with Atmospheric Corona & Clouds ─────────
+// ─── High-Fidelity Earth with Atmospheric Corona & Clouds ─────────────────────
 function RealisticEarth() {
   return (
     <div className="absolute top-5 right-6 sm:top-8 sm:right-16 pointer-events-none z-10 flex flex-col items-center">
       <div className="relative">
         {/* Soft Blue Atmospheric Corona / Ozone Glow */}
         <div
-          className="absolute -inset-3 rounded-full pointer-events-none opacity-80 blur-md"
+          className="absolute -inset-4 rounded-full pointer-events-none opacity-80 blur-lg"
           style={{
-            background: 'radial-gradient(circle, rgba(56, 189, 248, 0.5) 0%, rgba(37, 99, 235, 0.25) 60%, transparent 80%)',
+            background: 'radial-gradient(circle, rgba(56, 189, 248, 0.6) 0%, rgba(37, 99, 235, 0.3) 60%, transparent 80%)',
           }}
         />
 
         {/* Planet Sphere */}
         <div
-          className="w-20 h-20 sm:w-28 sm:h-28 rounded-full relative overflow-hidden shadow-[0_0_50px_rgba(56,189,248,0.45)]"
+          className="w-20 h-20 sm:w-28 sm:h-28 rounded-full relative overflow-hidden shadow-[0_0_55px_rgba(56,189,248,0.5)]"
           style={{
             background: `
               radial-gradient(circle at 30% 25%, #7dd3fc 0%, #38bdf8 15%, #0284c7 35%, #0369a1 55%, #1e3a8a 75%, #0a0f24 100%)
@@ -45,7 +45,7 @@ function RealisticEarth() {
 
           {/* Swirling White Cloud Belts */}
           <div
-            className="absolute inset-0 opacity-70 mix-blend-screen"
+            className="absolute inset-0 opacity-75 mix-blend-screen"
             style={{
               backgroundImage: `
                 radial-gradient(ellipse 40px 18px at 30% 35%, rgba(255,255,255,0.85) 0%, transparent 80%),
@@ -74,9 +74,52 @@ function RealisticEarth() {
         </div>
       </div>
 
-      <span className="text-[9px] font-mono tracking-widest text-sky-200/50 uppercase mt-2.5 font-semibold">
+      <span className="text-[9px] font-mono tracking-widest text-sky-200/60 uppercase mt-2.5 font-semibold">
         PLANET EARTH
       </span>
+    </div>
+  )
+}
+
+// ─── Distant Natural Moon Entity in Upper-Left ───────────────────────────────
+function DistantMoon() {
+  return (
+    <div className="absolute top-8 left-8 sm:top-12 sm:left-20 pointer-events-none z-10 flex flex-col items-center opacity-85">
+      <div
+        className="w-10 h-10 sm:w-12 sm:h-12 rounded-full relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+        style={{
+          background: 'radial-gradient(circle at 35% 35%, #e2e8f0 0%, #cbd5e1 45%, #94a3b8 75%, #475569 100%)',
+        }}
+      >
+        {/* Craters */}
+        <div className="absolute top-2 left-2.5 w-2 h-2 rounded-full bg-slate-600/40 blur-[0.5px]" />
+        <div className="absolute top-5 left-4 w-3 h-2.5 rounded-full bg-slate-600/35 blur-[0.5px]" />
+        <div className="absolute top-3 left-6 w-1.5 h-1.5 rounded-full bg-slate-600/30 blur-[0.5px]" />
+        {/* Moon shadow crescent */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(110deg, transparent 40%, rgba(15, 23, 42, 0.75) 80%)',
+          }}
+        />
+      </div>
+      <span className="text-[8px] font-mono tracking-widest text-slate-400/50 uppercase mt-1.5">LUNA</span>
+    </div>
+  )
+}
+
+// ─── Floating Space Station / Satellite in Distance ──────────────────────────
+function OrbitalSatellite() {
+  return (
+    <div className="hidden lg:flex absolute top-28 left-[28%] pointer-events-none z-10 items-center gap-1 opacity-70 animate-float">
+      {/* Solar Panel Wing Left */}
+      <div className="w-5 h-2 bg-sky-500/80 border border-cyan-300/60 rounded-xs shadow-[0_0_8px_rgba(56,189,248,0.5)]" />
+      {/* Central Module */}
+      <div className="w-2.5 h-3.5 bg-slate-300 rounded-xs border border-white relative">
+        <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-0.5 h-1.5 bg-emerald-400 animate-ping" />
+      </div>
+      {/* Solar Panel Wing Right */}
+      <div className="w-5 h-2 bg-sky-500/80 border border-cyan-300/60 rounded-xs shadow-[0_0_8px_rgba(56,189,248,0.5)]" />
     </div>
   )
 }
@@ -96,12 +139,10 @@ function KioskTablet() {
     sounds.playPowerClick()
 
     if (!powerOn) {
-      // Turning ON
       sounds.playCrtOn()
       setPowerOn(true)
       setIsBooting(true)
     } else {
-      // Turning OFF with CRT collapsing animation
       setIsPoweringOff(true)
       setTimeout(() => {
         setPowerOn(false)
@@ -147,69 +188,100 @@ function KioskTablet() {
   }, [openApp, soundEffects])
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center overflow-hidden select-none bg-[#03050c]">
-      {/* ─── VIBRANT DEEP SPACE & TABLE BACKGROUND ─── */}
+    <div className="fixed inset-0 flex items-center justify-center overflow-hidden select-none bg-[#02040a]">
+      {/* ─── DENSE, RICH DEEP SPACE ENVIRONMENT ─── */}
       {!isFullscreen && (
         <>
-          {/* Deep Space Canvas with Nebula Clouds */}
+          {/* Nebula Clouds & Cosmic Atmosphere */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background: `
-                radial-gradient(ellipse at 80% 20%, rgba(30, 58, 138, 0.45) 0%, transparent 60%),
-                radial-gradient(ellipse at 20% 40%, rgba(88, 28, 135, 0.35) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 10%, rgba(14, 165, 233, 0.2) 0%, transparent 40%),
-                radial-gradient(circle at 50% 50%, #080c18 0%, #03050c 100%)
+                radial-gradient(ellipse at 85% 20%, rgba(30, 58, 138, 0.5) 0%, transparent 55%),
+                radial-gradient(ellipse at 15% 35%, rgba(126, 34, 206, 0.35) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 12%, rgba(14, 165, 233, 0.25) 0%, transparent 45%),
+                radial-gradient(ellipse at 70% 60%, rgba(190, 24, 93, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, #050814 0%, #020308 100%)
               `,
             }}
           >
-            {/* Multicolored Crisp Starfield */}
+            {/* Dense, Multi-Layer Starfield Layer 1 (Small & Distant) */}
             <div
-              className="absolute inset-0 opacity-85"
+              className="absolute inset-0 opacity-80"
               style={{
                 backgroundImage: `
-                  radial-gradient(1px 1px at 30px 45px, #ffffff, rgba(0,0,0,0)),
-                  radial-gradient(1.5px 1.5px at 140px 90px, #93c5fd, rgba(0,0,0,0)),
-                  radial-gradient(1px 1px at 260px 220px, #ffffff, rgba(0,0,0,0)),
-                  radial-gradient(2px 2px at 410px 80px, #c7d2fe, rgba(0,0,0,0)),
-                  radial-gradient(1px 1px at 530px 160px, #ffffff, rgba(0,0,0,0)),
-                  radial-gradient(2px 2px at 690px 260px, #fbcfe8, rgba(0,0,0,0)),
-                  radial-gradient(1px 1px at 840px 70px, #ffffff, rgba(0,0,0,0)),
-                  radial-gradient(1.5px 1.5px at 970px 180px, #67e8f9, rgba(0,0,0,0)),
-                  radial-gradient(1px 1px at 1120px 100px, #ffffff, rgba(0,0,0,0)),
-                  radial-gradient(2px 2px at 1280px 240px, #fed7aa, rgba(0,0,0,0)),
-                  radial-gradient(1px 1px at 1420px 120px, #ffffff, rgba(0,0,0,0))
+                  radial-gradient(1px 1px at 15px 25px, #ffffff, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 85px 65px, #93c5fd, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 150px 140px, #ffffff, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 220px 45px, #c7d2fe, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 290px 190px, #ffffff, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 360px 85px, #fbcfe8, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 430px 160px, #ffffff, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 500px 30px, #67e8f9, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 570px 115px, #ffffff, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 640px 185px, #fed7aa, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 710px 50px, #ffffff, rgba(0,0,0,0))
                 `,
                 backgroundRepeat: 'repeat',
-                backgroundSize: '800px 400px',
+                backgroundSize: '450px 220px',
               }}
             />
 
-            {/* Glowing Shooting Star */}
+            {/* Starfield Layer 2 (Larger, Sparkling Cosmic Diamonds) */}
             <div
-              className="absolute top-20 left-[15%] w-48 h-[1px] rotate-[-25deg] opacity-40 pointer-events-none"
+              className="absolute inset-0 opacity-90"
               style={{
-                background: 'linear-gradient(to right, transparent, rgba(147, 197, 253, 0.8), transparent)',
+                backgroundImage: `
+                  radial-gradient(2px 2px at 45px 95px, #ffffff, rgba(0,0,0,0)),
+                  radial-gradient(2.5px 2.5px at 180px 160px, #38bdf8, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 320px 75px, #fef08a, rgba(0,0,0,0)),
+                  radial-gradient(3px 3px at 490px 210px, #ffffff, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 660px 130px, #f472b6, rgba(0,0,0,0)),
+                  radial-gradient(2.5px 2.5px at 830px 60px, #6ee7b7, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 980px 190px, #ffffff, rgba(0,0,0,0)),
+                  radial-gradient(3px 3px at 1120px 85px, #93c5fd, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 1260px 230px, #ffffff, rgba(0,0,0,0))
+                `,
+                backgroundRepeat: 'repeat',
+                backgroundSize: '700px 350px',
               }}
             />
 
-            {/* Orbital Arc */}
+            {/* Glowing Shooting Star 1 */}
             <div
-              className="absolute -top-32 left-1/2 -translate-x-1/2 w-[1200px] h-[500px] rounded-[100%] border border-sky-500/10 pointer-events-none"
+              className="absolute top-16 left-[12%] w-56 h-[1.5px] rotate-[-22deg] opacity-50 pointer-events-none"
               style={{
-                boxShadow: '0 0 60px rgba(56, 189, 248, 0.05)',
+                background: 'linear-gradient(to right, transparent, rgba(147, 197, 253, 0.95), transparent)',
+              }}
+            />
+
+            {/* Glowing Shooting Star 2 (Subtle in upper right) */}
+            <div
+              className="absolute top-36 right-[22%] w-40 h-[1px] rotate-[-35deg] opacity-35 pointer-events-none"
+              style={{
+                background: 'linear-gradient(to right, transparent, rgba(234, 179, 8, 0.9), transparent)',
+              }}
+            />
+
+            {/* Giant Orbital Celestial Ring Trajectory */}
+            <div
+              className="absolute -top-40 left-1/2 -translate-x-1/2 w-[1300px] h-[550px] rounded-[100%] border border-sky-400/15 pointer-events-none"
+              style={{
+                boxShadow: '0 0 80px rgba(56, 189, 248, 0.08)',
               }}
             />
           </div>
 
-          {/* High-Fidelity Earth */}
+          {/* Celestial Entities */}
           <RealisticEarth />
+          <DistantMoon />
+          <OrbitalSatellite />
 
           {/* Modern Desk Table Surface */}
           <div
             className="absolute left-0 right-0 bottom-0 h-[26%] pointer-events-none z-10"
             style={{
-              background: 'linear-gradient(to bottom, #2c2522 0%, #1e1917 25%, #120e0d 100%)',
+              background: 'linear-gradient(to bottom, #2a2420 0%, #1c1715 25%, #100d0c 100%)',
               boxShadow: '0 -25px 60px rgba(0, 0, 0, 0.95), inset 0 2px 3px rgba(255, 255, 255, 0.18)',
               borderTop: '1px solid rgba(251, 191, 36, 0.25)',
             }}
@@ -249,7 +321,7 @@ function KioskTablet() {
       {/* ─── MAXIMIZED FULL-SCREEN MONITOR WITH APPLE LOGO ON THE STAND ─── */}
       <div className={`relative flex flex-col items-center z-20 ${isFullscreen ? 'w-full h-full' : 'pb-1 sm:pb-3'}`}>
         <div className={`relative flex items-center ${isFullscreen ? 'w-full h-full' : ''}`}>
-          {/* Main Monitor Outer Housing: Ultra-Slim Bezel, 100% Screen Priority */}
+          {/* Main Monitor Outer Housing */}
           <div
             className={`relative overflow-hidden flex flex-col ${
               isFullscreen
@@ -257,7 +329,6 @@ function KioskTablet() {
                 : 'rounded-[16px] sm:rounded-[22px] p-1.5 sm:p-2.5 bg-[#1b202c]'
             }`}
             style={{
-              // MAXIMIZED WIDE MONITOR SCREEN SIZE
               width: isFullscreen ? '100vw' : 'min(1320px, 97vw)',
               height: isFullscreen ? '100vh' : 'min(820px, 90vh)',
               backgroundImage: isFullscreen ? 'none' : 'linear-gradient(160deg, #2a3142 0%, #1c212d 50%, #131720 100%)',
@@ -272,7 +343,7 @@ function KioskTablet() {
               `,
             }}
           >
-            {/* Screen Inner Display: Takes 100% full height and width (Zero wasted chin space) */}
+            {/* Screen Inner Display */}
             <div
               className={`relative w-full h-full flex flex-col overflow-hidden ${
                 isFullscreen ? 'rounded-none' : 'rounded-[10px] sm:rounded-[14px]'
