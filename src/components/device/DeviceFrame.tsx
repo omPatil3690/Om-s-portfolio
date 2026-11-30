@@ -207,7 +207,7 @@ function KioskTablet() {
 
           {/* Modern Desk Table Surface */}
           <div
-            className="absolute left-0 right-0 bottom-0 h-[30%] pointer-events-none z-10"
+            className="absolute left-0 right-0 bottom-0 h-[26%] pointer-events-none z-10"
             style={{
               background: 'linear-gradient(to bottom, #2c2522 0%, #1e1917 25%, #120e0d 100%)',
               boxShadow: '0 -25px 60px rgba(0, 0, 0, 0.95), inset 0 2px 3px rgba(255, 255, 255, 0.18)',
@@ -219,7 +219,7 @@ function KioskTablet() {
 
             {/* Ambient Gold Glow Under Monitor (Active when power is ON) */}
             <div
-              className={`absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[100px] pointer-events-none blur-2xl transition-opacity duration-700 ${
+              className={`absolute top-0 left-1/2 -translate-x-1/2 w-[950px] h-[100px] pointer-events-none blur-2xl transition-opacity duration-700 ${
                 powerOn ? 'opacity-50' : 'opacity-0'
               }`}
               style={{
@@ -232,7 +232,7 @@ function KioskTablet() {
 
       {/* Top Left Branding Logo */}
       {!isFullscreen && (
-        <div className="absolute top-4 left-4 sm:top-6 sm:left-8 z-40 flex items-center gap-2">
+        <div className="absolute top-3 left-3 sm:top-5 sm:left-8 z-40 flex items-center gap-2">
           <div className="border border-amber-400/30 px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-md text-[11px] font-mono font-bold tracking-tight text-white shadow-xl">
             OM / 3690 · ORBITAL
           </div>
@@ -246,19 +246,20 @@ function KioskTablet() {
         </div>
       )}
 
-      {/* ─── BIG COMPUTER MONITOR (WITH DEDICATED BROADER METALLIC CHIN RIM) ─── */}
-      <div className={`relative flex flex-col items-center z-20 ${isFullscreen ? 'w-full h-full' : 'pb-2 sm:pb-4'}`}>
+      {/* ─── MAXIMIZED FULL-SCREEN MONITOR WITH APPLE LOGO ON THE STAND ─── */}
+      <div className={`relative flex flex-col items-center z-20 ${isFullscreen ? 'w-full h-full' : 'pb-1 sm:pb-3'}`}>
         <div className={`relative flex items-center ${isFullscreen ? 'w-full h-full' : ''}`}>
-          {/* Main Monitor Outer Housing */}
+          {/* Main Monitor Outer Housing: Ultra-Slim Bezel, 100% Screen Priority */}
           <div
             className={`relative overflow-hidden flex flex-col ${
               isFullscreen
                 ? 'w-full h-full rounded-none p-0 bg-transparent'
-                : 'rounded-[20px] sm:rounded-[28px] p-2 sm:p-3 bg-[#1e2330]'
+                : 'rounded-[16px] sm:rounded-[22px] p-1.5 sm:p-2.5 bg-[#1b202c]'
             }`}
             style={{
-              width: isFullscreen ? '100vw' : 'min(1240px, 95vw)',
-              height: isFullscreen ? '100vh' : 'min(780px, 88vh)',
+              // MAXIMIZED WIDE MONITOR SCREEN SIZE
+              width: isFullscreen ? '100vw' : 'min(1320px, 97vw)',
+              height: isFullscreen ? '100vh' : 'min(820px, 90vh)',
               backgroundImage: isFullscreen ? 'none' : 'linear-gradient(160deg, #2a3142 0%, #1c212d 50%, #131720 100%)',
               border: isFullscreen ? 'none' : '1.5px solid rgba(234, 179, 8, 0.3)',
               boxShadow: isFullscreen
@@ -271,10 +272,10 @@ function KioskTablet() {
               `,
             }}
           >
-            {/* Screen Inner Display: Takes top flex area */}
+            {/* Screen Inner Display: Takes 100% full height and width (Zero wasted chin space) */}
             <div
-              className={`relative w-full flex-1 flex flex-col overflow-hidden ${
-                isFullscreen ? 'rounded-none' : 'rounded-t-[10px] sm:rounded-t-[14px]'
+              className={`relative w-full h-full flex flex-col overflow-hidden ${
+                isFullscreen ? 'rounded-none' : 'rounded-[10px] sm:rounded-[14px]'
               } ${
                 powerOn
                   ? isPoweringOff
@@ -300,15 +301,15 @@ function KioskTablet() {
 
                   {/* Sleeping Standby Indicator */}
                   <div className="space-y-3 z-10 opacity-70">
-                    <div className="w-12 h-12 rounded-full border border-amber-500/20 bg-amber-500/5 mx-auto flex items-center justify-center text-xl text-amber-400 animate-pulse">
+                    <div className="w-14 h-14 rounded-full border border-amber-500/20 bg-amber-500/5 mx-auto flex items-center justify-center text-2xl text-amber-400 animate-pulse">
                       ⚡
                     </div>
                     <div>
-                      <p className="text-xs font-mono uppercase tracking-widest text-amber-300/60 font-semibold">
+                      <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-amber-300/70 font-semibold">
                         System Standby
                       </p>
-                      <p className="text-[11px] font-mono text-slate-500 mt-1">
-                        Power is OFF · Press the Apple logo on the bottom chin rim to turn on
+                      <p className="text-[11px] sm:text-xs font-mono text-slate-400 mt-1">
+                        Power is OFF · Press the Apple button on the desk stand below to power on
                       </p>
                     </div>
                   </div>
@@ -338,66 +339,6 @@ function KioskTablet() {
                 </>
               )}
             </div>
-
-            {/* ─── DEDICATED BROADER METALLIC CHIN RIM BELOW SCREEN (iMac / MacBook Style) ─── */}
-            {!isFullscreen && (
-              <div
-                className="w-full h-14 sm:h-16 flex items-center justify-center relative flex-shrink-0 select-none rounded-b-[10px] sm:rounded-b-[14px]"
-                style={{
-                  background: 'linear-gradient(to bottom, #232938 0%, #191e2b 60%, #12151f 100%)',
-                  borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-                  boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.15)',
-                }}
-              >
-                {/* Horizontal brushed metallic highlight line */}
-                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-amber-400/30 to-transparent" />
-
-                {/* Left side subtle brand label */}
-                <div className="absolute left-6 hidden sm:flex items-center gap-1.5 text-[10px] font-mono text-slate-500 tracking-wider">
-                  <span className={`w-1.5 h-1.5 rounded-full transition-colors ${powerOn ? 'bg-emerald-400 shadow-[0_0_6px_#34d399]' : 'bg-slate-600'}`} />
-                  <span>{powerOn ? 'POWER ON' : 'STANDBY'}</span>
-                </div>
-
-                {/* Centered Apple Power Button on Chin */}
-                <button
-                  onClick={handleTogglePower}
-                  className={`group relative flex items-center justify-center px-4 py-2 rounded-full transition-all duration-200 cursor-pointer ${
-                    powerOn
-                      ? 'text-amber-400 hover:text-amber-200'
-                      : 'text-slate-400 hover:text-amber-300'
-                  }`}
-                  aria-label={powerOn ? 'Turn off screen' : 'Turn on screen'}
-                  title={powerOn ? 'Click to turn OFF monitor' : 'Click to turn ON monitor'}
-                >
-                  {/* Glowing backlight ring behind the logo */}
-                  <div
-                    className={`absolute inset-0 rounded-full transition-all duration-300 ${
-                      powerOn
-                        ? 'bg-amber-400/20 shadow-[0_0_20px_rgba(234,179,8,0.7)]'
-                        : 'bg-white/5 group-hover:bg-amber-400/15 group-hover:shadow-[0_0_15px_rgba(234,179,8,0.4)]'
-                    }`}
-                  />
-
-                  {/* Stylized Apple Logo (SVG) */}
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className={`relative z-10 transition-transform duration-200 group-hover:scale-110 ${
-                      powerOn ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.9)]' : 'opacity-80'
-                    }`}
-                  >
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.64 1.35-.57.66-1.06 1.73-.93 2.76 1 .08 2.03-.51 2.65-1.26z" />
-                  </svg>
-                </button>
-
-                {/* Right side subtle audio status */}
-                <div className="absolute right-6 hidden sm:block text-[10px] font-mono text-slate-500 tracking-wider">
-                  APPLE POWER BUS
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Magnetic Card Reader / Module Dongle on right side */}
@@ -422,38 +363,85 @@ function KioskTablet() {
           )}
         </div>
 
-        {/* Heavy Duty Metallic Monitor Stand with MOVING ARROW INSTRUCTION */}
+        {/* ─── HEAVY DUTY METALLIC MONITOR STAND WITH EMBEDDED APPLE BUTTON ─── */}
         {!isFullscreen && (
-          <div className="relative flex flex-col items-center -mt-1 z-[-1]">
+          <div className="relative flex flex-col items-center z-10 pointer-events-auto">
+            {/* Stand Arm / Neck */}
             <div
               style={{
-                width: '120px',
-                height: '44px',
-                background: 'linear-gradient(to bottom, #333a4c 0%, #1a1e28 100%)',
-                clipPath: 'polygon(18% 0%, 82% 0%, 94% 100%, 6% 100%)',
+                width: '130px',
+                height: '46px',
+                background: 'linear-gradient(to bottom, #2c3344 0%, #1a1e28 100%)',
+                clipPath: 'polygon(16% 0%, 84% 0%, 94% 100%, 6% 100%)',
                 boxShadow: '0 15px 25px rgba(0,0,0,0.9)',
-                borderTop: '1px solid rgba(255,255,255,0.25)',
-              }}
-            />
-            <div
-              style={{
-                width: '260px',
-                height: '14px',
-                background: 'linear-gradient(to bottom, #3b4256 0%, #1d212b 100%)',
-                borderRadius: '4px',
-                boxShadow: '0 12px 25px rgba(0,0,0,0.95), inset 0 1px 1px rgba(255,255,255,0.35)',
-                border: '1px solid rgba(234, 179, 8, 0.2)',
+                borderTop: '1px solid rgba(255,255,255,0.2)',
               }}
             />
 
+            {/* Stand Base Plate with Center Apple Power Button */}
+            <div
+              className="relative flex items-center justify-center -mt-1 select-none"
+              style={{
+                width: '280px',
+                height: '42px',
+                background: 'linear-gradient(to bottom, #2b3242 0%, #1c212c 50%, #12161f 100%)',
+                borderRadius: '8px',
+                boxShadow: '0 15px 35px rgba(0,0,0,0.95), inset 0 1px 1px rgba(255,255,255,0.3)',
+                border: '1.5px solid rgba(234, 179, 8, 0.25)',
+              }}
+            >
+              {/* Apple Power Button Directly on the Stand Footing */}
+              <button
+                onClick={handleTogglePower}
+                className={`group relative flex items-center gap-2 px-4 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                  powerOn
+                    ? 'text-amber-400 hover:text-amber-200'
+                    : 'text-slate-400 hover:text-amber-300'
+                }`}
+                aria-label={powerOn ? 'Turn off screen' : 'Turn on screen'}
+                title={powerOn ? 'Click to turn OFF monitor' : 'Click to turn ON monitor'}
+              >
+                {/* Glowing backlight ring */}
+                <div
+                  className={`absolute inset-0 rounded-full transition-all duration-300 ${
+                    powerOn
+                      ? 'bg-amber-400/20 shadow-[0_0_20px_rgba(234,179,8,0.7)]'
+                      : 'bg-white/5 group-hover:bg-amber-400/15 group-hover:shadow-[0_0_15px_rgba(234,179,8,0.4)]'
+                  }`}
+                />
+
+                {/* Stylized Apple Logo */}
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className={`relative z-10 transition-transform duration-200 group-hover:scale-110 ${
+                    powerOn ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.9)]' : 'opacity-80'
+                  }`}
+                >
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.64 1.35-.57.66-1.06 1.73-.93 2.76 1 .08 2.03-.51 2.65-1.26z" />
+                </svg>
+
+                <span className="text-[10px] font-mono tracking-wider uppercase font-semibold relative z-10">
+                  {powerOn ? 'POWER ON' : 'POWER'}
+                </span>
+              </button>
+
+              {/* Status LED on stand */}
+              <div className="absolute right-3.5 flex items-center gap-1.5">
+                <span className={`w-2 h-2 rounded-full transition-all duration-300 ${powerOn ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-amber-500/40 animate-pulse'}`} />
+              </div>
+            </div>
+
             {/* ─── MOVING ARROW INSTRUCTION WHEN SCREEN IS OFF ─── */}
             {!powerOn && (
-              <div className="absolute -top-16 sm:-top-20 flex flex-col items-center pointer-events-none z-50 animate-bounce">
+              <div className="absolute -top-14 sm:-top-16 flex flex-col items-center pointer-events-none z-50 animate-bounce">
                 <div className="bg-amber-400 text-black px-3.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-tight shadow-[0_0_20px_rgba(234,179,8,0.9)] flex items-center gap-1.5 border border-yellow-200">
                   <span>⚡</span>
-                  <span>Click Apple logo to turn ON</span>
+                  <span>Click Apple logo on stand to turn ON</span>
                 </div>
-                {/* Arrow pointing down directly at the Apple power logo */}
+                {/* Arrow pointing down directly at the Apple power button on the stand base */}
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-amber-400 -mt-1 drop-shadow-[0_2px_8px_rgba(234,179,8,0.8)]">
                   <path d="M12 21l-8-9h5V3h6v9h5l-8 9z" />
                 </svg>
