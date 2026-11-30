@@ -254,12 +254,12 @@ function KioskTablet() {
             className={`relative overflow-hidden flex flex-col ${
               isFullscreen
                 ? 'w-full h-full rounded-none p-0 bg-transparent'
-                : 'rounded-[18px] sm:rounded-[26px] p-2.5 sm:p-3.5 md:p-[14px] pb-8 sm:pb-10'
+                : 'rounded-[18px] sm:rounded-[26px] p-2.5 sm:p-3.5 md:p-[14px] pb-12 sm:pb-14'
             }`}
             style={{
               // STRICT CONSISTENT WIDE MONITOR DIMENSIONS
               width: isFullscreen ? '100vw' : 'min(1240px, 95vw)',
-              height: isFullscreen ? '100vh' : 'min(760px, 86vh)',
+              height: isFullscreen ? '100vh' : 'min(780px, 88vh)',
               backgroundColor: isFullscreen ? 'transparent' : '#1c202c',
               backgroundImage: isFullscreen ? 'none' : 'linear-gradient(145deg, #282e3d 0%, #1a1e28 50%, #12151d 100%)',
               border: isFullscreen ? 'none' : '1.5px solid rgba(234, 179, 8, 0.25)',
@@ -341,12 +341,12 @@ function KioskTablet() {
               )}
             </div>
 
-            {/* ─── BOTTOM BEZEL POWER BUTTON (APPLE-STYLE LOGO / SYMBOL) ─── */}
+            {/* ─── BROADER LAPTOP/MONITOR CHIN RIM WITH APPLE LOGO ─── */}
             {!isFullscreen && (
-              <div className="absolute bottom-1.5 inset-x-0 flex items-center justify-center pointer-events-auto">
+              <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center pointer-events-auto">
                 <button
                   onClick={handleTogglePower}
-                  className={`group relative flex items-center justify-center p-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                  className={`group relative flex items-center justify-center px-4 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                     powerOn
                       ? 'text-amber-400 hover:text-amber-200'
                       : 'text-slate-400 hover:text-amber-300'
@@ -358,19 +358,19 @@ function KioskTablet() {
                   <div
                     className={`absolute inset-0 rounded-full transition-all duration-300 ${
                       powerOn
-                        ? 'bg-amber-400/20 shadow-[0_0_15px_rgba(234,179,8,0.7)]'
-                        : 'bg-white/5 group-hover:bg-amber-400/15 group-hover:shadow-[0_0_12px_rgba(234,179,8,0.4)]'
+                        ? 'bg-amber-400/20 shadow-[0_0_18px_rgba(234,179,8,0.7)]'
+                        : 'bg-white/5 group-hover:bg-amber-400/15 group-hover:shadow-[0_0_14px_rgba(234,179,8,0.4)]'
                     }`}
                   />
 
                   {/* Stylized Apple-like / Fruit Power Symbol (SVG) */}
                   <svg
-                    width="20"
-                    height="20"
+                    width="22"
+                    height="22"
                     viewBox="0 0 24 24"
                     fill="currentColor"
                     className={`relative z-10 transition-transform duration-200 group-hover:scale-110 ${
-                      powerOn ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.8)]' : 'opacity-80'
+                      powerOn ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.9)]' : 'opacity-80'
                     }`}
                   >
                     {/* Apple silhouette with leaf & bite */}
@@ -429,13 +429,13 @@ function KioskTablet() {
 
             {/* ─── MOVING ARROW INSTRUCTION WHEN SCREEN IS OFF ─── */}
             {!powerOn && (
-              <div className="absolute -top-14 sm:-top-16 flex flex-col items-center pointer-events-none z-50 animate-bounce">
-                <div className="bg-amber-400 text-black px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-tight shadow-[0_0_20px_rgba(234,179,8,0.9)] flex items-center gap-1.5 border border-yellow-200">
+              <div className="absolute -top-16 sm:-top-20 flex flex-col items-center pointer-events-none z-50 animate-bounce">
+                <div className="bg-amber-400 text-black px-3.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-tight shadow-[0_0_20px_rgba(234,179,8,0.9)] flex items-center gap-1.5 border border-yellow-200">
                   <span>⚡</span>
                   <span>Click Apple logo to turn ON</span>
                 </div>
                 {/* Arrow pointing down directly at the Apple power logo */}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="text-amber-400 -mt-1 drop-shadow-[0_2px_8px_rgba(234,179,8,0.8)]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-amber-400 -mt-1 drop-shadow-[0_2px_8px_rgba(234,179,8,0.8)]">
                   <path d="M12 21l-8-9h5V3h6v9h5l-8 9z" />
                 </svg>
               </div>
