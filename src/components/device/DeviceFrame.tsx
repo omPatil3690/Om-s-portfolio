@@ -5,6 +5,7 @@ import StatusBar from '@/components/device/StatusBar'
 import NavBar from '@/components/device/NavBar'
 import HomeScreen from '@/components/device/HomeScreen'
 import AppScreen from '@/components/device/AppScreen'
+import BootSequence from '@/components/device/BootSequence'
 import { sounds } from '@/lib/sounds'
 import { SystemSettingsProvider, useSystemSettings } from '@/context/SystemSettingsContext'
 
@@ -84,7 +85,32 @@ function RealisticEarth() {
 function KioskTablet() {
   const [openApp, setOpenApp] = useState<string | null>(null)
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
+  // Power & Boot states: Initially OFF
+  const [powerOn, setPowerOn] = useState<boolean>(false)
+  const [isBooting, setIsBooting] = useState<boolean>(false)
+  const [isPoweringOff, setIsPoweringOff] = useState<boolean>(false)
+
   const { soundEffects, setSoundEffects, deviceBrightness, darkMode } = useSystemSettings()
+
+  const handleTogglePower = () => {
+    sounds.playPowerClick()
+
+    if (!powerOn) {
+      // Turning ON
+      sounds.playCrtOn()
+      setPowerOn(true)
+      setIsBooting(true)
+    } else {
+      // Turning OFF with CRT collapsing animation
+      setIsPoweringOff(true)
+      setTimeout(() => {
+        setPowerOn(false)
+        setIsBooting(false)
+        setIsPoweringOff(false)
+        setOpenApp(null)
+      }, 450)
+    }
+  }
 
   const handleOpenApp = (sectionId: string) => {
     if (soundEffects) sounds.playOpen()
@@ -191,11 +217,13 @@ function KioskTablet() {
             {/* Table Specular Reflection */}
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-200/40 to-transparent" />
 
-            {/* Ambient Cyan Glow Under Monitor */}
+            {/* Ambient Cyan Glow Under Monitor (Active when power is ON) */}
             <div
-              className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[100px] pointer-events-none opacity-50 blur-2xl"
+              className={`absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[100px] pointer-events-none blur-2xl transition-opacity duration-700 ${
+                powerOn ? 'opacity-50' : 'opacity-0'
+              }`}
               style={{
-                background: 'radial-gradient(ellipse at 50% 0%, rgba(34, 211, 238, 0.45) 0%, transparent 70%)',
+                background: 'radial-gradient(ellipse at 50% 0%, rgba(234, 179, 8, 0.5) 0%, transparent 70%)',
               }}
             />
           </div>
@@ -205,7 +233,7 @@ function KioskTablet() {
       {/* Top Left Branding Logo */}
       {!isFullscreen && (
         <div className="absolute top-4 left-4 sm:top-6 sm:left-8 z-40 flex items-center gap-2">
-          <div className="border border-sky-400/30 px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-md text-[11px] font-mono font-bold tracking-tight text-white shadow-xl">
+          <div className="border border-amber-400/30 px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-md text-[11px] font-mono font-bold tracking-tight text-white shadow-xl">
             OM / 3690 · ORBITAL
           </div>
         </div>
@@ -213,7 +241,7 @@ function KioskTablet() {
 
       {/* Right side Mission Badge */}
       {!isFullscreen && (
-        <div className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 bg-black/85 border-l-2 border-sky-400 text-sky-200 px-2 py-3.5 rounded-l-md text-[9px] font-mono tracking-widest uppercase items-center [writing-mode:vertical-rl] rotate-180 z-40 shadow-2xl backdrop-blur-md">
+        <div className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 bg-black/85 border-l-2 border-amber-400 text-amber-300 px-2 py-3.5 rounded-l-md text-[9px] font-mono tracking-widest uppercase items-center [writing-mode:vertical-rl] rotate-180 z-40 shadow-2xl backdrop-blur-md">
           ISRO SIH FINALIST · CGPA 9.35
         </div>
       )}
@@ -226,21 +254,21 @@ function KioskTablet() {
             className={`relative overflow-hidden flex flex-col ${
               isFullscreen
                 ? 'w-full h-full rounded-none p-0 bg-transparent'
-                : 'rounded-[18px] sm:rounded-[26px] p-2.5 sm:p-3.5 md:p-[14px]'
+                : 'rounded-[18px] sm:rounded-[26px] p-2.5 sm:p-3.5 md:p-[14px] pb-8 sm:pb-10'
             }`}
             style={{
               // STRICT CONSISTENT WIDE MONITOR DIMENSIONS
               width: isFullscreen ? '100vw' : 'min(1240px, 95vw)',
               height: isFullscreen ? '100vh' : 'min(760px, 86vh)',
-              backgroundColor: isFullscreen ? 'transparent' : '#232734',
-              backgroundImage: isFullscreen ? 'none' : 'linear-gradient(145deg, #2a2f3e 0%, #1c202c 50%, #151822 100%)',
-              border: isFullscreen ? 'none' : '1.5px solid rgba(147, 197, 253, 0.3)',
+              backgroundColor: isFullscreen ? 'transparent' : '#1c202c',
+              backgroundImage: isFullscreen ? 'none' : 'linear-gradient(145deg, #282e3d 0%, #1a1e28 50%, #12151d 100%)',
+              border: isFullscreen ? 'none' : '1.5px solid rgba(234, 179, 8, 0.25)',
               boxShadow: isFullscreen
                 ? 'none'
                 : `
                 0 35px 85px -10px rgba(0, 0, 0, 0.95),
-                0 0 45px rgba(56, 189, 248, 0.2),
-                inset 0 1px 2px rgba(255, 255, 255, 0.4),
+                0 0 45px rgba(234, 179, 8, 0.15),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3),
                 inset 0 -1px 2px rgba(0, 0, 0, 0.6)
               `,
             }}
@@ -249,24 +277,108 @@ function KioskTablet() {
             <div
               className={`relative w-full h-full flex flex-col overflow-hidden ${
                 isFullscreen ? 'rounded-none' : 'rounded-[8px] sm:rounded-[12px]'
-              } ${darkMode ? 'bg-slate-900 text-white' : 'bg-[#ffffff] text-text-primary'}`}
+              } ${
+                powerOn
+                  ? isPoweringOff
+                    ? 'animate-crt-off'
+                    : 'animate-crt-on bg-[#0c1017]'
+                  : 'bg-[#05070c]'
+              }`}
               style={{
-                boxShadow: isFullscreen ? 'none' : 'inset 0 0 12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0,0,0,0.8)',
+                boxShadow: isFullscreen ? 'none' : 'inset 0 0 16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0,0,0,0.9)',
                 filter: `brightness(${deviceBrightness}%)`,
               }}
             >
-              {!openApp ? (
-                <div className="w-full h-full flex flex-col animate-fade-in overflow-hidden">
-                  <StatusBar />
-                  <HomeScreen onOpenApp={handleOpenApp} />
-                  <NavBar />
-                </div>
-              ) : (
-                <div className="w-full h-full flex flex-col overflow-hidden">
-                  <AppScreen sectionId={openApp} onClose={handleCloseApp} />
+              {/* SCREEN OFF STATE: Glossy dark reflection + Ambient Sleep Display */}
+              {!powerOn && (
+                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none relative overflow-hidden bg-gradient-to-br from-[#070910] to-[#020306]">
+                  {/* Subtle diagonal glossy screen reflection */}
+                  <div
+                    className="absolute inset-0 pointer-events-none opacity-15"
+                    style={{
+                      background: 'linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 40%, transparent 60%)',
+                    }}
+                  />
+
+                  {/* Sleeping Standby Indicator */}
+                  <div className="space-y-3 z-10 opacity-70">
+                    <div className="w-12 h-12 rounded-full border border-amber-500/20 bg-amber-500/5 mx-auto flex items-center justify-center text-xl text-amber-400 animate-pulse">
+                      ⚡
+                    </div>
+                    <div>
+                      <p className="text-xs font-mono uppercase tracking-widest text-amber-300/60 font-semibold">
+                        System Standby
+                      </p>
+                      <p className="text-[11px] font-mono text-slate-500 mt-1">
+                        Power is OFF · Press the Apple-style power symbol below to turn on
+                      </p>
+                    </div>
+                  </div>
                 </div>
               )}
+
+              {/* SCREEN ON STATE: Either Booting sequence OR Main Desktop */}
+              {powerOn && (
+                <>
+                  {isBooting ? (
+                    <BootSequence onBootComplete={() => setIsBooting(false)} />
+                  ) : (
+                    <>
+                      {!openApp ? (
+                        <div className="w-full h-full flex flex-col animate-fade-in overflow-hidden">
+                          <StatusBar />
+                          <HomeScreen onOpenApp={handleOpenApp} />
+                          <NavBar />
+                        </div>
+                      ) : (
+                        <div className="w-full h-full flex flex-col overflow-hidden">
+                          <AppScreen sectionId={openApp} onClose={handleCloseApp} />
+                        </div>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
             </div>
+
+            {/* ─── BOTTOM BEZEL POWER BUTTON (APPLE-STYLE LOGO / SYMBOL) ─── */}
+            {!isFullscreen && (
+              <div className="absolute bottom-1.5 inset-x-0 flex items-center justify-center pointer-events-auto">
+                <button
+                  onClick={handleTogglePower}
+                  className={`group relative flex items-center justify-center p-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                    powerOn
+                      ? 'text-amber-400 hover:text-amber-200'
+                      : 'text-slate-400 hover:text-amber-300'
+                  }`}
+                  aria-label={powerOn ? 'Turn off screen' : 'Turn on screen'}
+                  title={powerOn ? 'Click to turn OFF monitor' : 'Click to turn ON monitor'}
+                >
+                  {/* Glowing backlight ring behind the logo */}
+                  <div
+                    className={`absolute inset-0 rounded-full transition-all duration-300 ${
+                      powerOn
+                        ? 'bg-amber-400/20 shadow-[0_0_15px_rgba(234,179,8,0.7)]'
+                        : 'bg-white/5 group-hover:bg-amber-400/15 group-hover:shadow-[0_0_12px_rgba(234,179,8,0.4)]'
+                    }`}
+                  />
+
+                  {/* Stylized Apple-like / Fruit Power Symbol (SVG) */}
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className={`relative z-10 transition-transform duration-200 group-hover:scale-110 ${
+                      powerOn ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.8)]' : 'opacity-80'
+                    }`}
+                  >
+                    {/* Apple silhouette with leaf & bite */}
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.64 1.35-.57.66-1.06 1.73-.93 2.76 1 .08 2.03-.51 2.65-1.26z" />
+                  </svg>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Magnetic Card Reader / Module Dongle on right side */}
@@ -281,9 +393,9 @@ function KioskTablet() {
                 borderRadius: '0 8px 8px 0',
                 boxShadow: '6px 8px 24px rgba(0,0,0,0.6)',
                 borderLeft: '2px solid #000000',
-                borderRight: '1px solid rgba(147, 197, 253, 0.25)',
-                borderTop: '1px solid rgba(147, 197, 253, 0.25)',
-                borderBottom: '1px solid rgba(147, 197, 253, 0.1)',
+                borderRight: '1px solid rgba(234, 179, 8, 0.25)',
+                borderTop: '1px solid rgba(234, 179, 8, 0.25)',
+                borderBottom: '1px solid rgba(234, 179, 8, 0.1)',
               }}
             >
               <div className="w-1.5 h-20 bg-[#000000] rounded-r-sm mx-auto shadow-inner" />
@@ -291,7 +403,7 @@ function KioskTablet() {
           )}
         </div>
 
-        {/* Heavy Duty Monitor Stand */}
+        {/* Heavy Duty Metallic Monitor Stand with MOVING ARROW INSTRUCTION */}
         {!isFullscreen && (
           <div className="relative flex flex-col items-center -mt-1 z-[-1]">
             <div
@@ -311,9 +423,23 @@ function KioskTablet() {
                 background: 'linear-gradient(to bottom, #3b4256 0%, #1d212b 100%)',
                 borderRadius: '4px',
                 boxShadow: '0 12px 25px rgba(0,0,0,0.95), inset 0 1px 1px rgba(255,255,255,0.35)',
-                border: '1px solid rgba(147, 197, 253, 0.2)',
+                border: '1px solid rgba(234, 179, 8, 0.2)',
               }}
             />
+
+            {/* ─── MOVING ARROW INSTRUCTION WHEN SCREEN IS OFF ─── */}
+            {!powerOn && (
+              <div className="absolute -top-14 sm:-top-16 flex flex-col items-center pointer-events-none z-50 animate-bounce">
+                <div className="bg-amber-400 text-black px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-tight shadow-[0_0_20px_rgba(234,179,8,0.9)] flex items-center gap-1.5 border border-yellow-200">
+                  <span>⚡</span>
+                  <span>Click Apple logo to turn ON</span>
+                </div>
+                {/* Arrow pointing down directly at the Apple power logo */}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="text-amber-400 -mt-1 drop-shadow-[0_2px_8px_rgba(234,179,8,0.8)]">
+                  <path d="M12 21l-8-9h5V3h6v9h5l-8 9z" />
+                </svg>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -343,7 +469,7 @@ function KioskTablet() {
 
       {/* Keyboard Shortcut Hint in Bottom Left */}
       {!isFullscreen && (
-        <div className="hidden md:flex fixed bottom-5 left-6 text-[10px] font-mono text-sky-200/80 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full border border-sky-400/20 items-center gap-1.5 z-40 shadow-xl">
+        <div className="hidden md:flex fixed bottom-5 left-6 text-[10px] font-mono text-amber-300/80 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full border border-amber-400/20 items-center gap-1.5 z-40 shadow-xl">
           <kbd className="px-1.5 py-0.5 bg-white/20 rounded text-white font-bold text-[9px]">ESC</kbd>
           <span>to exit app</span>
         </div>

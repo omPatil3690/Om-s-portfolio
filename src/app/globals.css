@@ -79,4 +79,72 @@
   .icon-pressable:active {
     transform: scale(0.92);
   }
+
+  /* CRT Television Turn-on / Turn-off Animations */
+  @keyframes crtTurnOn {
+    0% {
+      transform: scale(1, 0.002);
+      filter: brightness(30) contrast(5);
+      opacity: 0.9;
+    }
+    35% {
+      transform: scale(1, 0.004);
+      filter: brightness(25) contrast(3);
+      opacity: 1;
+    }
+    60% {
+      transform: scale(1, 0.05);
+      filter: brightness(10);
+      opacity: 1;
+    }
+    85% {
+      transform: scale(1, 1);
+      filter: brightness(2.5) contrast(1.4);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1, 1);
+      filter: brightness(1) contrast(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes crtTurnOff {
+    0% {
+      transform: scale(1, 1);
+      filter: brightness(1);
+      opacity: 1;
+    }
+    30% {
+      transform: scale(1, 0.005);
+      filter: brightness(15);
+      opacity: 1;
+    }
+    70% {
+      transform: scale(0.01, 0.005);
+      filter: brightness(30);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0, 0);
+      filter: brightness(50);
+      opacity: 0;
+    }
+  }
+
+  .animate-crt-on {
+    animation: crtTurnOn 0.65s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  .animate-crt-off {
+    animation: crtTurnOff 0.45s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  }
+
+  /* Retro CRT Scanline overlay */
+  .crt-scanlines {
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+      linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 3px, 6px 100%;
+    pointer-events: none;
+  }
 }
