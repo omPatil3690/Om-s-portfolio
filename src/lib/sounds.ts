@@ -163,26 +163,28 @@ class SoundEffectsManager {
     })
   }
 
-  // Subtle retro 8-bit progress tick during boot sequence
+  // Subtle retro 8-bit progress tick during boot sequence (only when AudioContext is active)
   public playBootTick(step: number, total: number) {
-    this.withRunningContext((ctx) => {
-      const now = ctx.currentTime
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
+    if (!this.enabled) return
+    const ctx = this.getOrCreateContext()
+    if (!ctx || ctx.state !== 'running') return
 
-      const ratio = total > 0 ? step / total : 0
-      osc.type = 'square'
-      osc.frequency.setValueAtTime(280 + ratio * 360, now)
+    const now = ctx.currentTime
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
 
-      gain.gain.setValueAtTime(0.025, now)
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04)
+    const ratio = total > 0 ? step / total : 0
+    osc.type = 'square'
+    osc.frequency.setValueAtTime(280 + ratio * 360, now)
 
-      osc.connect(gain)
-      gain.connect(ctx.destination)
+    gain.gain.setValueAtTime(0.025, now)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04)
 
-      osc.start(now)
-      osc.stop(now + 0.04)
-    })
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+
+    osc.start(now)
+    osc.stop(now + 0.04)
   }
 
   // CRT Television turn-on sound / high-frequency degauss chime
