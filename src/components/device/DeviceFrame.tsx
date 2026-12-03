@@ -1,11 +1,13 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import StatusBar from '@/components/device/StatusBar'
 import NavBar from '@/components/device/NavBar'
 import HomeScreen from '@/components/device/HomeScreen'
 import AppScreen from '@/components/device/AppScreen'
 import BootSequence from '@/components/device/BootSequence'
+import { appIcons } from '@/data/apps'
 import { sounds } from '@/lib/sounds'
 import { SystemSettingsProvider, useSystemSettings } from '@/context/SystemSettingsContext'
 
@@ -126,14 +128,33 @@ function OrbitalSatellite() {
 
 // ─── Inner Kiosk Controller: Desk by Space Window ────────────────────────────
 function KioskTablet() {
-  const [openApp, setOpenApp] = useState<string | null>(null)
+  const pathname = usePathname() || '/'
+  const router = useRouter()
+  const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
+  const matchedApp = appIcons.find((a) => `/${a.section}` === normalizedPath)
+  const openApp = matchedApp ? matchedApp.section : null
+
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
-  // Power & Boot states: Initially OFF
-  const [powerOn, setPowerOn] = useState<boolean>(false)
-  const [isBooting, setIsBooting] = useState<boolean>(false)
+  // Power & Boot states: Initially OFF on '/', auto-ON + boot when deep-linked (e.g. /projects)
+  const [powerOn, setPowerOn] = useState<boolean>(() => Boolean(openApp))
+  const [isBooting, setIsBooting] = useState<boolean>(() => Boolean(openApp))
   const [isPoweringOff, setIsPoweringOff] = useState<boolean>(false)
+  const prevOpenAppRef = useRef<string | null>(openApp)
 
   const { soundEffects, setSoundEffects, deviceBrightness, darkMode } = useSystemSettings()
+
+  const handleBootComplete = useCallback(() => {
+    setIsBooting(false)
+  }, [])
+
+  // Auto-power ON and play boot sequence if navigating to a section route while powered OFF
+  useEffect(() => {
+    if (openApp && openApp !== prevOpenAppRef.current && !powerOn && !isPoweringOff) {
+      setPowerOn(true)
+      setIsBooting(true)
+    }
+    prevOpenAppRef.current = openApp
+  }, [openApp, powerOn, isPoweringOff])
 
   const handleTogglePower = () => {
     sounds.playPowerClick()
@@ -148,20 +169,15 @@ function KioskTablet() {
         setPowerOn(false)
         setIsBooting(false)
         setIsPoweringOff(false)
-        setOpenApp(null)
+        if (openApp) router.push('/')
       }, 450)
     }
   }
 
-  const handleOpenApp = (sectionId: string) => {
-    if (soundEffects) sounds.playOpen()
-    setOpenApp(sectionId)
-  }
-
-  const handleCloseApp = () => {
+  const handleCloseApp = useCallback(() => {
     if (soundEffects) sounds.playBack()
-    setOpenApp(null)
-  }
+    router.push('/')
+  }, [soundEffects, router])
 
   const handleToggleSound = () => {
     const next = !soundEffects
@@ -185,7 +201,7 @@ function KioskTablet() {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [openApp, soundEffects])
+  }, [openApp, handleCloseApp])
 
   return (
     <div className="fixed inset-0 flex items-center justify-center overflow-hidden select-none bg-[#02040a]">
@@ -391,13 +407,13 @@ function KioskTablet() {
               {powerOn && (
                 <>
                   {isBooting ? (
-                    <BootSequence onBootComplete={() => setIsBooting(false)} />
+                    <BootSequence onBootComplete={handleBootComplete} />
                   ) : (
                     <>
                       {!openApp ? (
                         <div className="w-full h-full flex flex-col animate-fade-in overflow-hidden">
                           <StatusBar />
-                          <HomeScreen onOpenApp={handleOpenApp} />
+                          <HomeScreen />
                           <NavBar />
                         </div>
                       ) : (

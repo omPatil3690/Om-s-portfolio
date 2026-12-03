@@ -1,22 +1,27 @@
 'use client'
 
+import Link from 'next/link'
 import { appIcons } from '@/data/apps'
 import { sounds } from '@/lib/sounds'
+import { useSystemSettings } from '@/context/SystemSettingsContext'
 
 interface AppIconProps {
   icon: (typeof appIcons)[0]
-  onClick: (sectionId: string) => void
+  soundEffects: boolean
   index: number
 }
 
-function AppIconItem({ icon, onClick, index }: AppIconProps) {
-  const handleClick = () => {
-    sounds.playTap()
-    onClick(icon.section)
+function AppIconItem({ icon, soundEffects, index }: AppIconProps) {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && soundEffects) {
+      sounds.playTap()
+      sounds.playOpen()
+    }
   }
 
   return (
-    <button
+    <Link
+      href={`/${icon.section}`}
       onClick={handleClick}
       className="flex flex-col items-center gap-2 group icon-pressable outline-none focus:scale-105 transition-all"
       style={{ animationDelay: `${index * 25}ms` }}
@@ -42,15 +47,13 @@ function AppIconItem({ icon, onClick, index }: AppIconProps) {
       <span className="text-[11px] sm:text-xs md:text-[13px] font-mono font-medium text-amber-100/90 group-hover:text-amber-300 text-center leading-tight tracking-tight max-w-[80px] sm:max-w-[100px] truncate transition-colors">
         {icon.label}
       </span>
-    </button>
+    </Link>
   )
 }
 
-interface HomeScreenProps {
-  onOpenApp: (sectionId: string) => void
-}
+export default function HomeScreen() {
+  const { soundEffects } = useSystemSettings()
 
-export default function HomeScreen({ onOpenApp }: HomeScreenProps) {
   return (
     <div className="flex-1 flex flex-col justify-between overflow-hidden py-4 sm:py-6 px-4 sm:px-8 bg-gradient-to-b from-[#0b0e14] via-[#0e121a] to-[#07090e]">
       {/* Centered Jupyter Gold Notebook Interactive Header */}
@@ -88,7 +91,7 @@ export default function HomeScreen({ onOpenApp }: HomeScreenProps) {
             <AppIconItem
               key={icon.id}
               icon={icon}
-              onClick={onOpenApp}
+              soundEffects={soundEffects}
               index={i}
             />
           ))}
