@@ -2,14 +2,14 @@
 
 export default function SectionHome() {
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-6 md:p-8 space-y-6 text-slate-200">
+    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 text-slate-200">
       {/* Top Banner: Jupyter Markdown Cell */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-[#131722]/80 rounded-2xl p-6 border border-amber-500/25 shadow-lg relative overflow-hidden backdrop-blur-sm">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-center bg-[#131722]/80 rounded-2xl p-4 sm:p-6 border border-amber-500/25 shadow-lg relative overflow-hidden backdrop-blur-sm">
         <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
 
         {/* Profile Card */}
         <div className="flex flex-col items-center md:items-start gap-2.5 text-center md:text-left">
-          <div className="w-18 h-18 rounded-2xl bg-gradient-to-br from-amber-500/20 to-yellow-600/10 flex items-center justify-center text-4xl shadow-md border border-amber-400/40 p-3">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-yellow-600/10 flex items-center justify-center text-3xl sm:text-4xl shadow-md border border-amber-400/40 p-3">
             👨‍💻
           </div>
           <div>
@@ -43,11 +43,11 @@ export default function SectionHome() {
           { label: 'Class X', value: '98.6%', sub: 'District Rank 1', icon: '🎯' },
           { label: 'Hackathon', value: 'SIH 2025', sub: 'ISRO Trophy', icon: '🚀' },
         ].map((s) => (
-          <div key={s.label} className="bg-[#131722]/60 rounded-2xl p-4 border border-amber-500/20 flex items-center gap-3.5 hover:border-amber-400/50 transition-colors">
-            <span className="text-2xl p-2 rounded-xl bg-amber-400/10 border border-amber-400/20">{s.icon}</span>
-            <div>
-              <div className="text-base font-bold text-amber-200 font-mono">{s.value}</div>
-              <div className="text-[10px] text-amber-400/60 font-mono">{s.sub}</div>
+          <div key={s.label} className="bg-[#131722]/60 rounded-2xl p-3 sm:p-4 border border-amber-500/20 flex items-center gap-2.5 sm:gap-3.5 hover:border-amber-400/50 transition-colors">
+            <span className="text-xl sm:text-2xl p-1.5 sm:p-2 rounded-xl bg-amber-400/10 border border-amber-400/20 flex-shrink-0">{s.icon}</span>
+            <div className="min-w-0">
+              <div className="text-sm sm:text-base font-bold text-amber-200 font-mono truncate">{s.value}</div>
+              <div className="text-[9px] sm:text-[10px] text-amber-400/60 font-mono truncate">{s.sub}</div>
               <div className="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">{s.label}</div>
             </div>
           </div>

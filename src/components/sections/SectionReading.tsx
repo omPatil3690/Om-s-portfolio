@@ -10,7 +10,7 @@ const TYPE_EMOJI: Record<string, string> = {
 
 export default function SectionReading() {
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-6 space-y-4">
+    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
       <p className="text-xs text-text-muted font-mono">
         Papers & books I&apos;ve read — and what they actually changed for me.
       </p>

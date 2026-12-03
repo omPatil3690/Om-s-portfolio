@@ -126,7 +126,16 @@ function OrbitalSatellite() {
   )
 }
 
-// ─── Inner Kiosk Controller: Desk by Space Window ────────────────────────────
+// ─── Shared Stylized Apple Logo SVG ───────────────────────────────────────────
+function AppleLogoIcon({ className = '', size = 22 }: { className?: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.64 1.35-.57.66-1.06 1.73-.93 2.76 1 .08 2.03-.51 2.65-1.26z" />
+    </svg>
+  )
+}
+
+// ─── Inner Kiosk Controller: Desk Monitor (Desktop) & iPhone (Mobile) ─────────
 function KioskTablet() {
   const pathname = usePathname() || '/'
   const router = useRouter()
@@ -135,6 +144,7 @@ function KioskTablet() {
   const openApp = matchedApp ? matchedApp.section : null
 
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
+  const [showWindowSwitcher, setShowWindowSwitcher] = useState<boolean>(false)
   // Power & Boot states: Initially OFF on '/', auto-ON + boot when deep-linked (e.g. /projects)
   const [powerOn, setPowerOn] = useState<boolean>(() => Boolean(openApp))
   const [isBooting, setIsBooting] = useState<boolean>(() => Boolean(openApp))
@@ -142,11 +152,16 @@ function KioskTablet() {
   const prevOpenAppRef = useRef<string | null>(openApp)
   const initialBootHandledRef = useRef<boolean>(false)
 
-  const { soundEffects, setSoundEffects, deviceBrightness, darkMode } = useSystemSettings()
+  const { soundEffects, setSoundEffects, deviceBrightness } = useSystemSettings()
 
   const handleBootComplete = useCallback(() => {
     setIsBooting(false)
   }, [])
+
+  // Close mobile window switcher when navigating between apps
+  useEffect(() => {
+    setShowWindowSwitcher(false)
+  }, [openApp])
 
   // On initial mount (e.g. direct deep link /contact), attempt direct CRT boot chime
   useEffect(() => {
@@ -202,7 +217,9 @@ function KioskTablet() {
       if (soundEffects) sounds.playCrtOn()
       setPowerOn(true)
       setIsBooting(true)
+      setShowWindowSwitcher(false)
     } else {
+      setShowWindowSwitcher(false)
       setIsPoweringOff(true)
       setTimeout(() => {
         setPowerOn(false)
@@ -215,8 +232,33 @@ function KioskTablet() {
 
   const handleCloseApp = useCallback(() => {
     if (soundEffects) sounds.playBack()
+    setShowWindowSwitcher(false)
     router.push('/')
   }, [soundEffects, router])
+
+  const handleMobileBack = () => {
+    if (!powerOn || isBooting) return
+    if (showWindowSwitcher) {
+      if (soundEffects) sounds.playTap()
+      setShowWindowSwitcher(false)
+      return
+    }
+    if (openApp) {
+      handleCloseApp()
+    }
+  }
+
+  const handleToggleWindowSwitcher = () => {
+    if (!powerOn || isBooting) return
+    if (soundEffects) sounds.playTap()
+    setShowWindowSwitcher((prev) => !prev)
+  }
+
+  const handleSwitchWindow = (section: string | null) => {
+    if (soundEffects) sounds.playOpen()
+    setShowWindowSwitcher(false)
+    router.push(section ? `/${section}` : '/')
+  }
 
   const handleToggleSound = () => {
     const next = !soundEffects
@@ -229,18 +271,185 @@ function KioskTablet() {
     setIsFullscreen((prev) => !prev)
   }
 
-  // Keyboard navigation: Escape or Backspace closes active app
+  // Keyboard navigation: Escape or Backspace closes active app / switcher
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || (e.key === 'Backspace' && !['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName))) {
-        if (openApp) {
+        if (showWindowSwitcher) {
+          setShowWindowSwitcher(false)
+        } else if (openApp) {
           handleCloseApp()
         }
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [openApp, handleCloseApp])
+  }, [openApp, showWindowSwitcher, handleCloseApp])
+
+  const activeAppMeta = matchedApp || null
+
+  const renderScreenViewport = (standbyInstruction: string, showMobileStandbyArrow = false) => (
+    <div
+      className={`relative w-full h-full flex flex-col overflow-hidden ${
+        powerOn
+          ? isPoweringOff
+            ? 'animate-crt-off'
+            : 'animate-crt-on bg-[#0c1017]'
+          : 'bg-[#05070c]'
+      }`}
+      style={{
+        filter: `brightness(${deviceBrightness}%)`,
+      }}
+    >
+      {/* SCREEN OFF STATE: Glossy dark reflection + Ambient Sleep Display */}
+      {!powerOn && (
+        <div className="w-full h-full flex flex-col items-center justify-center p-5 text-center select-none relative overflow-hidden bg-gradient-to-br from-[#070910] to-[#020306]">
+          <div
+            className="absolute inset-0 pointer-events-none opacity-15"
+            style={{
+              background: 'linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 40%, transparent 60%)',
+            }}
+          />
+
+          <div className="space-y-3 z-10 opacity-75">
+            <div className="w-14 h-14 rounded-full border border-amber-500/20 bg-amber-500/5 mx-auto flex items-center justify-center text-2xl text-amber-400 animate-pulse">
+              ⚡
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-amber-300/70 font-semibold">
+                System Standby
+              </p>
+              <p className="text-[11px] sm:text-xs font-mono text-slate-400 mt-1 max-w-[260px] sm:max-w-none mx-auto">
+                {standbyInstruction}
+              </p>
+            </div>
+          </div>
+
+          {showMobileStandbyArrow && (
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-20 animate-bounce">
+              <div className="bg-amber-400 text-black px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-tight shadow-[0_0_20px_rgba(234,179,8,0.9)] flex items-center gap-1 border border-yellow-200 whitespace-nowrap">
+                <span>⚡</span>
+                <span>Tap Apple sign below to turn ON</span>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="text-amber-400 -mt-1 drop-shadow-[0_2px_8px_rgba(234,179,8,0.8)]">
+                <path d="M12 21l-8-9h5V3h6v9h5l-8 9z" />
+              </svg>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* SCREEN ON STATE: BootSequence OR Desktop/App */}
+      {powerOn && (
+        <>
+          {isBooting ? (
+            <BootSequence onBootComplete={handleBootComplete} />
+          ) : (
+            <>
+              {!openApp ? (
+                <div className="w-full h-full flex flex-col animate-fade-in overflow-hidden">
+                  <StatusBar />
+                  <HomeScreen />
+                  <NavBar />
+                </div>
+              ) : (
+                <div className="w-full h-full flex flex-col overflow-hidden">
+                  <AppScreen sectionId={openApp} onClose={handleCloseApp} />
+                </div>
+              )}
+
+              {/* Mobile Current Window / App Switcher Overlay */}
+              {showWindowSwitcher && (
+                <div className="md:hidden absolute inset-0 z-40 bg-[#070a11]/95 backdrop-blur-lg flex flex-col p-4 animate-fade-in">
+                  <div className="flex items-center justify-between pb-3 border-b border-amber-500/20">
+                    <div>
+                      <p className="text-xs font-mono font-bold text-amber-300 uppercase tracking-wider">
+                        Current Window
+                      </p>
+                      <p className="text-[10px] font-mono text-slate-400">
+                        Active session &amp; quick switcher
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setShowWindowSwitcher(false)}
+                      className="text-[11px] font-mono text-amber-300 bg-amber-400/10 border border-amber-400/30 px-2.5 py-1 rounded-lg cursor-pointer"
+                    >
+                      ✕ Close
+                    </button>
+                  </div>
+
+                  {/* Highlighted Active Window Card */}
+                  <div className="my-3 rounded-2xl bg-[#131823] border border-amber-400/40 p-3.5 shadow-[0_0_24px_rgba(234,179,8,0.18)]">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                        ● Active Viewport
+                      </span>
+                      <span className="text-[10px] font-mono text-amber-400/70">
+                        {activeAppMeta ? `/${activeAppMeta.section}` : '/ (Desktop)'}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl p-2 rounded-xl bg-amber-400/10 border border-amber-400/25">
+                        {activeAppMeta ? activeAppMeta.emoji : '🖥️'}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-bold font-mono text-amber-200 truncate">
+                          {activeAppMeta ? `In [${activeAppMeta.id}]: ${activeAppMeta.label}` : 'In [3690]: Home Grid'}
+                        </p>
+                        <p className="text-[11px] font-mono text-slate-400 truncate">
+                          {activeAppMeta ? activeAppMeta.description : '12 interactive portfolio modules'}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2 mt-3">
+                      <button
+                        onClick={() => setShowWindowSwitcher(false)}
+                        className="flex-1 text-[11px] font-mono font-semibold bg-amber-400 text-black py-1.5 rounded-lg cursor-pointer"
+                      >
+                        Resume Window
+                      </button>
+                      {activeAppMeta && (
+                        <button
+                          onClick={() => handleSwitchWindow(null)}
+                          className="text-[11px] font-mono text-amber-300 bg-amber-400/10 border border-amber-400/30 px-3 py-1.5 rounded-lg cursor-pointer"
+                        >
+                          Home Grid
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Quick Jump to Other Modules */}
+                  <p className="text-[10px] font-mono text-amber-400/70 uppercase tracking-wider mb-2">
+                    Switch Module
+                  </p>
+                  <div className="flex-1 overflow-y-auto app-screen grid grid-cols-3 gap-2 pb-2">
+                    {appIcons.map((app) => {
+                      const isCurrent = app.section === openApp
+                      return (
+                        <button
+                          key={app.id}
+                          onClick={() => handleSwitchWindow(app.section)}
+                          className={`p-2 rounded-xl border text-left flex flex-col gap-1 transition-all cursor-pointer ${
+                            isCurrent
+                              ? 'bg-amber-400/15 border-amber-400 text-amber-200'
+                              : 'bg-[#111621] border-white/10 hover:border-amber-400/40 text-slate-300'
+                          }`}
+                        >
+                          <span className="text-lg">{app.emoji}</span>
+                          <span className="text-[10px] font-mono font-medium truncate w-full">{app.label}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </>
+      )}
+    </div>
+  )
 
   return (
     <div className="fixed inset-0 flex items-center justify-center overflow-hidden select-none bg-[#02040a]">
@@ -357,24 +566,166 @@ function KioskTablet() {
         </>
       )}
 
-      {/* Top Left Branding Logo */}
+      {/* Top Left Branding Logo (Desktop only) */}
       {!isFullscreen && (
-        <div className="absolute top-3 left-3 sm:top-5 sm:left-8 z-40 flex items-center gap-2">
+        <div className="hidden md:flex absolute top-5 left-8 z-40 items-center gap-2">
           <div className="border border-amber-400/30 px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-md text-[11px] font-mono font-bold tracking-tight text-white shadow-xl">
             OM / 3690 · ORBITAL
           </div>
         </div>
       )}
 
-      {/* Right side Mission Badge */}
+      {/* Right side Mission Badge (Desktop only) */}
       {!isFullscreen && (
         <div className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 bg-black/85 border-l-2 border-amber-400 text-amber-300 px-2 py-3.5 rounded-l-md text-[9px] font-mono tracking-widest uppercase items-center [writing-mode:vertical-rl] rotate-180 z-40 shadow-2xl backdrop-blur-md">
           ISRO SIH FINALIST · CGPA 9.35
         </div>
       )}
 
-      {/* ─── MAXIMIZED FULL-SCREEN MONITOR WITH APPLE LOGO ON THE STAND ─── */}
-      <div className={`relative flex flex-col items-center z-20 ${isFullscreen ? 'w-full h-full' : 'pb-1 sm:pb-3'}`}>
+      {/* ─── MOBILE VIEW (< 768px): SLEEK IPHONE WITH BACK / APPLE POWER / CURRENT WINDOW BAR ─── */}
+      <div className={`flex md:hidden relative items-center justify-center z-20 ${isFullscreen ? 'w-full h-full' : 'p-2'}`}>
+        <div
+          className={`relative flex flex-col ${
+            isFullscreen
+              ? 'w-screen h-[100dvh] rounded-none p-0'
+              : 'rounded-[44px] p-[9px]'
+          }`}
+          style={{
+            width: isFullscreen ? '100vw' : 'min(410px, calc(100vw - 16px))',
+            height: isFullscreen ? '100dvh' : 'min(820px, calc(100dvh - 18px))',
+            backgroundImage: isFullscreen
+              ? 'none'
+              : 'linear-gradient(155deg, #3a4152 0%, #1d222e 45%, #11151e 100%)',
+            border: isFullscreen ? 'none' : '1.5px solid rgba(234, 179, 8, 0.35)',
+            boxShadow: isFullscreen
+              ? 'none'
+              : `
+                0 28px 70px -10px rgba(0, 0, 0, 0.95),
+                0 0 38px rgba(234, 179, 8, 0.2),
+                inset 0 1px 2px rgba(255, 255, 255, 0.4),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.65)
+              `,
+          }}
+        >
+          {/* iPhone Hardware Side Buttons */}
+          {!isFullscreen && (
+            <>
+              {/* Left edge: Action & Volume Up / Down */}
+              <div className="absolute -left-[3px] top-24 w-[3px] h-6 rounded-l-sm bg-[#464e62] border-y border-white/20" />
+              <div className="absolute -left-[3px] top-36 w-[3px] h-11 rounded-l-sm bg-[#464e62] border-y border-white/20" />
+              <div className="absolute -left-[3px] top-[196px] w-[3px] h-11 rounded-l-sm bg-[#464e62] border-y border-white/20" />
+              {/* Right edge: Side Button */}
+              <div className="absolute -right-[3px] top-40 w-[3px] h-16 rounded-r-sm bg-[#464e62] border-y border-white/20" />
+            </>
+          )}
+
+          {/* Inner OLED iPhone Screen Housing */}
+          <div
+            className={`relative w-full h-full flex flex-col overflow-hidden bg-[#05070c] ${
+              isFullscreen ? 'rounded-none' : 'rounded-[35px]'
+            }`}
+            style={{
+              boxShadow: isFullscreen ? 'none' : 'inset 0 0 14px rgba(0,0,0,0.85), 0 0 0 1px rgba(0,0,0,0.95)',
+            }}
+          >
+            {/* Dynamic Island Top Bezel */}
+            <div className="flex-shrink-0 bg-[#070a11] pt-2 pb-1.5 px-5 flex items-center justify-between border-b border-white/5 select-none">
+              <span className="text-[9px] font-mono font-bold text-amber-400/70 tracking-wider">OM/OS</span>
+              <div className="w-24 h-5 rounded-full bg-black border border-white/10 shadow-inner flex items-center justify-between px-2.5">
+                <div className="w-8 h-1 rounded-full bg-slate-800" />
+                <div className="w-2.5 h-2.5 rounded-full bg-[#0a1829] ring-1 ring-sky-400/40 relative">
+                  <span className="absolute top-0.5 left-0.5 w-1 h-1 rounded-full bg-sky-300/60" />
+                </div>
+              </div>
+              <span className="text-[9px] font-mono text-amber-400/70">5G · 9.35</span>
+            </div>
+
+            {/* Active Mobile Display Viewport */}
+            <div className="flex-1 min-h-0 flex flex-col overflow-hidden relative">
+              {renderScreenViewport('Power is OFF · Tap the Apple sign below to turn ON', true)}
+            </div>
+
+            {/* Mobile Hardware-Style 3-Button Bar: Back | Apple Sign (Power) | Current Window */}
+            <div className="flex-shrink-0 bg-[#090c14] border-t border-amber-500/20 px-4 pt-2 pb-2 flex flex-col items-center gap-1.5 select-none">
+              <div className="w-full grid grid-cols-3 items-center justify-items-center">
+                {/* Left: Back Button */}
+                <button
+                  type="button"
+                  onClick={handleMobileBack}
+                  disabled={!powerOn || isBooting || (!openApp && !showWindowSwitcher)}
+                  className={`flex items-center gap-1 px-3 py-1.5 rounded-xl font-mono text-[10px] font-semibold transition-all ${
+                    powerOn && !isBooting && (openApp || showWindowSwitcher)
+                      ? 'text-amber-300 hover:text-white bg-amber-400/10 border border-amber-400/30 active:scale-95 cursor-pointer'
+                      : 'text-slate-600 border border-transparent opacity-40 cursor-default'
+                  }`}
+                  aria-label="Back"
+                  title="Back"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                  <span>BACK</span>
+                </button>
+
+                {/* Center: Apple Power Sign */}
+                <button
+                  type="button"
+                  onClick={handleTogglePower}
+                  className={`group relative w-11 h-11 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer border ${
+                    powerOn
+                      ? 'bg-amber-400/15 border-amber-400/60 text-amber-300 shadow-[0_0_20px_rgba(234,179,8,0.45)]'
+                      : 'bg-white/5 border-amber-400/35 text-slate-300 hover:text-amber-300 shadow-[0_0_14px_rgba(234,179,8,0.2)]'
+                  } active:scale-95`}
+                  aria-label={powerOn ? 'Turn off phone' : 'Turn on phone'}
+                  title={powerOn ? 'Tap to turn OFF' : 'Tap to turn ON'}
+                >
+                  <AppleLogoIcon
+                    size={21}
+                    className={powerOn ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.9)]' : ''}
+                  />
+                  {/* Power LED dot */}
+                  <span
+                    className={`absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full border border-[#090c14] ${
+                      powerOn ? 'bg-emerald-400 shadow-[0_0_6px_#34d399]' : 'bg-amber-400 animate-pulse'
+                    }`}
+                  />
+                </button>
+
+                {/* Right: Current Window / Switcher Button */}
+                <button
+                  type="button"
+                  onClick={handleToggleWindowSwitcher}
+                  disabled={!powerOn || isBooting}
+                  className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-[10px] font-semibold transition-all ${
+                    powerOn && !isBooting
+                      ? showWindowSwitcher
+                        ? 'text-black bg-amber-400 border border-amber-300 shadow-[0_0_12px_rgba(234,179,8,0.5)] cursor-pointer'
+                        : 'text-amber-300 hover:text-white bg-amber-400/10 border border-amber-400/30 active:scale-95 cursor-pointer'
+                      : 'text-slate-600 border border-transparent opacity-40 cursor-default'
+                  }`}
+                  aria-label="Current window"
+                  title="Current window & module switcher"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="4" y="6" width="13" height="13" rx="2.5" />
+                    <path d="M8 3h10a2.5 2.5 0 0 1 2.5 2.5v10" />
+                  </svg>
+                  <span>WIN</span>
+                  {powerOn && !isBooting && openApp && !showWindowSwitcher && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  )}
+                </button>
+              </div>
+
+              {/* Home Indicator Bar */}
+              <div className="w-24 h-1 rounded-full bg-white/20" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ─── DESKTOP VIEW (>= 768px): MAXIMIZED MONITOR WITH APPLE LOGO ON STAND ─── */}
+      <div className={`hidden md:flex relative flex-col items-center z-20 ${isFullscreen ? 'w-full h-full' : 'pb-1 sm:pb-3'}`}>
         <div className={`relative flex items-center ${isFullscreen ? 'w-full h-full' : ''}`}>
           {/* Main Monitor Outer Housing */}
           <div
@@ -402,68 +753,12 @@ function KioskTablet() {
             <div
               className={`relative w-full h-full flex flex-col overflow-hidden ${
                 isFullscreen ? 'rounded-none' : 'rounded-[10px] sm:rounded-[14px]'
-              } ${
-                powerOn
-                  ? isPoweringOff
-                    ? 'animate-crt-off'
-                    : 'animate-crt-on bg-[#0c1017]'
-                  : 'bg-[#05070c]'
               }`}
               style={{
                 boxShadow: isFullscreen ? 'none' : 'inset 0 0 16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0,0,0,0.9)',
-                filter: `brightness(${deviceBrightness}%)`,
               }}
             >
-              {/* SCREEN OFF STATE: Glossy dark reflection + Ambient Sleep Display */}
-              {!powerOn && (
-                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none relative overflow-hidden bg-gradient-to-br from-[#070910] to-[#020306]">
-                  {/* Subtle diagonal glossy screen reflection */}
-                  <div
-                    className="absolute inset-0 pointer-events-none opacity-15"
-                    style={{
-                      background: 'linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 40%, transparent 60%)',
-                    }}
-                  />
-
-                  {/* Sleeping Standby Indicator */}
-                  <div className="space-y-3 z-10 opacity-70">
-                    <div className="w-14 h-14 rounded-full border border-amber-500/20 bg-amber-500/5 mx-auto flex items-center justify-center text-2xl text-amber-400 animate-pulse">
-                      ⚡
-                    </div>
-                    <div>
-                      <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-amber-300/70 font-semibold">
-                        System Standby
-                      </p>
-                      <p className="text-[11px] sm:text-xs font-mono text-slate-400 mt-1">
-                        Power is OFF · Press the Apple button on the desk stand below to power on
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* SCREEN ON STATE: Either Booting sequence OR Main Desktop */}
-              {powerOn && (
-                <>
-                  {isBooting ? (
-                    <BootSequence onBootComplete={handleBootComplete} />
-                  ) : (
-                    <>
-                      {!openApp ? (
-                        <div className="w-full h-full flex flex-col animate-fade-in overflow-hidden">
-                          <StatusBar />
-                          <HomeScreen />
-                          <NavBar />
-                        </div>
-                      ) : (
-                        <div className="w-full h-full flex flex-col overflow-hidden">
-                          <AppScreen sectionId={openApp} onClose={handleCloseApp} />
-                        </div>
-                      )}
-                    </>
-                  )}
-                </>
-              )}
+              {renderScreenViewport('Power is OFF · Press the Apple button on the desk stand below to power on', false)}
             </div>
           </div>
 
@@ -536,18 +831,12 @@ function KioskTablet() {
                   }`}
                 />
 
-                {/* Stylized Apple Logo */}
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
+                <AppleLogoIcon
+                  size={22}
                   className={`relative z-10 transition-transform duration-200 group-hover:scale-110 ${
                     powerOn ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.9)]' : 'opacity-80'
                   }`}
-                >
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.64 1.35-.57.66-1.06 1.73-.93 2.76 1 .08 2.03-.51 2.65-1.26z" />
-                </svg>
+                />
 
                 <span className="text-[10px] font-mono tracking-wider uppercase font-semibold relative z-10">
                   {powerOn ? 'POWER ON' : 'POWER'}
@@ -567,7 +856,6 @@ function KioskTablet() {
                   <span>⚡</span>
                   <span>Click Apple logo on stand to turn ON</span>
                 </div>
-                {/* Arrow pointing down directly at the Apple power button on the stand base */}
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-amber-400 -mt-1 drop-shadow-[0_2px_8px_rgba(234,179,8,0.8)]">
                   <path d="M12 21l-8-9h5V3h6v9h5l-8 9z" />
                 </svg>
@@ -577,8 +865,8 @@ function KioskTablet() {
         )}
       </div>
 
-      {/* Prominent High-Contrast Control Bar in Bottom Right */}
-      <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-6 flex items-center gap-2 z-50">
+      {/* Prominent High-Contrast Control Bar in Bottom Right (Desktop only; mobile toggles in StatusBar) */}
+      <div className="hidden md:flex fixed bottom-5 right-6 items-center gap-2 z-50">
         <button
           onClick={handleToggleFullscreen}
           className="flex items-center gap-1.5 bg-black/85 hover:bg-black text-white px-3.5 py-2 rounded-full transition-all text-xs font-mono font-medium shadow-2xl backdrop-blur-md cursor-pointer border border-white/20 active:scale-95"

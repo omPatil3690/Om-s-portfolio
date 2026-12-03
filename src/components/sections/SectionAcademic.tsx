@@ -25,7 +25,7 @@ const educationTimeline = [
 
 export default function SectionAcademic() {
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-6 md:p-8 space-y-6 text-slate-200">
+    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 text-slate-200">
       {/* Education Timeline */}
       <section>
         <h2 className="text-xs font-mono font-semibold text-amber-400 uppercase tracking-widest mb-4">

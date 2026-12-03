@@ -54,7 +54,7 @@ export default function BootSequence({ onBootComplete }: BootSequenceProps) {
   }
 
   return (
-    <div className="w-full h-full flex items-center justify-center p-4 sm:p-8 bg-[#090b10] select-none relative overflow-hidden">
+    <div className="w-full h-full flex items-center justify-center p-3 sm:p-8 bg-[#090b10] select-none relative overflow-y-auto app-screen">
       {/* Perspective 3D Grid on Background like Reference */}
       <div
         className="absolute inset-0 pointer-events-none opacity-20"
@@ -77,12 +77,12 @@ export default function BootSequence({ onBootComplete }: BootSequenceProps) {
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative z-10 max-w-xl w-full bg-[#15171d]/95 border border-white/10 rounded-xl p-6 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col space-y-6 text-left backdrop-blur-md"
+        className="relative z-10 max-w-xl w-full bg-[#15171d]/95 border border-white/10 rounded-xl p-4 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col space-y-4 sm:space-y-6 text-left backdrop-blur-md my-auto"
       >
         {/* Top Header: Photo Box + Name + Subtitle */}
-        <div className="flex items-start gap-4 sm:gap-5">
+        <div className="flex items-start gap-3 sm:gap-5">
           {/* Avatar / Photo Frame (Notched Stamp Border like reference) */}
-          <div className="relative flex-shrink-0 w-18 h-18 sm:w-20 sm:h-20 bg-[#1c202a] border-2 border-white/80 p-0.5 rounded-sm shadow-md overflow-hidden flex items-center justify-center">
+          <div className="relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 bg-[#1c202a] border-2 border-white/80 p-0.5 rounded-sm shadow-md overflow-hidden flex items-center justify-center">
             {/* Stamp decorative notches */}
             <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-1.5 bg-[#15171d] rounded-b-full border border-white/60" />
             <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-1.5 bg-[#15171d] rounded-t-full border border-white/60" />

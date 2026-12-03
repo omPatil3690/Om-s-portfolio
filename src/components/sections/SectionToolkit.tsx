@@ -4,7 +4,7 @@ import { toolkit } from '@/data/content'
 
 export default function SectionToolkit() {
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-6 md:p-8 space-y-4 text-slate-200">
+    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-4 text-slate-200">
       <p className="text-xs text-amber-400/80 font-mono">
         Out [Technical Stack]: Core tools, libraries, and deep learning frameworks.
       </p>

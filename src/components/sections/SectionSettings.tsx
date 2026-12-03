@@ -25,7 +25,7 @@ export default function SectionSettings() {
   }
 
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-6 md:p-8 space-y-6 text-slate-200">
+    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 text-slate-200">
       <div className="flex justify-between items-center pb-3 border-b border-amber-500/20">
         <div>
           <h2 className="text-lg font-bold font-mono text-amber-200">In [11]: System Preferences</h2>

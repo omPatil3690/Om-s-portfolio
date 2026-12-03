@@ -7,7 +7,7 @@ interface NavBarProps {
 
 export default function NavBar({ onBack, showBackButton = false }: NavBarProps) {
   return (
-    <div className="flex items-center justify-around px-8 py-2.5 bg-[#0b0e14] border-t border-amber-500/15 flex-shrink-0 select-none">
+    <div className="hidden md:flex items-center justify-around px-8 py-2.5 bg-[#0b0e14] border-t border-amber-500/15 flex-shrink-0 select-none">
       {/* Back arrow with gold hover accent */}
       <button
         onClick={onBack}

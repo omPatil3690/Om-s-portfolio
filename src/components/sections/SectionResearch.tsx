@@ -11,7 +11,7 @@ const THEME_COLORS = [
 
 export default function SectionResearch() {
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-6 space-y-4">
+    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
       <p className="text-xs text-text-muted font-mono">
         Research themes I&apos;m actively curious about.
       </p>

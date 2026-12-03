@@ -13,7 +13,7 @@ export default function SectionMiniProjects() {
   )
 
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-6 space-y-4">
+    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
       {/* Tag filter */}
       <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
         {ALL_TAGS.map((tag) => (

@@ -4,7 +4,7 @@ import { experiences } from '@/data/content'
 
 export default function SectionExperience() {
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-6 md:p-8 space-y-5 text-slate-200">
+    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-5 text-slate-200">
       <p className="text-xs text-amber-400/80 font-mono">
         Out [Work History]: Industry engineering roles & technical community leadership.
       </p>

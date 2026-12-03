@@ -4,7 +4,7 @@ import { certifications } from '@/data/content'
 
 export default function SectionCertifications() {
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-6 space-y-4">
+    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
       <p className="text-xs text-text-muted font-mono">Verified credentials & courses completed.</p>
       <div className="space-y-3">
         {certifications.map((cert, i) => (

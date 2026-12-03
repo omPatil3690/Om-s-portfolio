@@ -10,7 +10,7 @@ export default function SectionProjects() {
   return (
     <div className="flex-1 relative overflow-hidden flex flex-col text-slate-200">
       {/* Project Grid View */}
-      <div className={`app-screen h-full overflow-y-auto p-6 md:p-8 space-y-4 transition-transform duration-300 ${selected ? '-translate-x-full' : 'translate-x-0'}`}>
+      <div className={`app-screen h-full overflow-y-auto p-4 sm:p-6 md:p-8 space-y-4 transition-transform duration-300 ${selected ? '-translate-x-full' : 'translate-x-0'}`}>
         <div className="flex justify-between items-center mb-2">
           <p className="text-xs text-amber-400/80 font-mono">
             Out [Flagship Projects]: Click any cell to view methodology & benchmarks.
@@ -57,7 +57,7 @@ export default function SectionProjects() {
 
       {/* Project detail overlay */}
       {project && (
-        <div className={`absolute inset-0 bg-[#0c1017] app-screen overflow-y-auto transition-transform duration-300 ${selected ? 'translate-x-0' : 'translate-x-full'} p-6 md:p-8 space-y-5`}>
+        <div className={`absolute inset-0 bg-[#0c1017] app-screen overflow-y-auto transition-transform duration-300 ${selected ? 'translate-x-0' : 'translate-x-full'} p-4 sm:p-6 md:p-8 space-y-5`}>
           <div className="max-w-3xl mx-auto space-y-5">
             <button
               onClick={() => setSelected(null)}
