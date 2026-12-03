@@ -1,6 +1,7 @@
 'use client'
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
+import { sounds } from '@/lib/sounds'
 
 export type WallpaperId = 'olive' | 'slate' | 'cyberpunk' | 'warm-amber' | 'deep-navy'
 
@@ -36,7 +37,7 @@ const SystemSettingsContext = createContext<SystemSettingsContextType | null>(nu
 export function SystemSettingsProvider({ children }: { children: React.ReactNode }) {
   const [wallpaper, setWallpaper] = useState<WallpaperId>('olive')
   const [darkMode, setDarkMode] = useState<boolean>(false)
-  const [soundEffects, setSoundEffects] = useState<boolean>(true)
+  const [soundEffects, setSoundEffectsState] = useState<boolean>(true)
   const [deviceBrightness, setDeviceBrightness] = useState<number>(100)
 
   // Load persisted preferences if available
@@ -49,11 +50,23 @@ export function SystemSettingsProvider({ children }: { children: React.ReactNode
       if (savedDm !== null) setDarkMode(savedDm === 'true')
 
       const savedSfx = localStorage.getItem('tablet_sfx')
-      if (savedSfx !== null) setSoundEffects(savedSfx === 'true')
+      if (savedSfx !== null) {
+        const enabled = savedSfx === 'true'
+        setSoundEffectsState(enabled)
+        sounds.setEnabled(enabled)
+      }
     } catch {
       // ignore SSR or disabled storage
     }
   }, [])
+
+  const handleSetSoundEffects = (enabled: boolean) => {
+    setSoundEffectsState(enabled)
+    sounds.setEnabled(enabled)
+    try {
+      localStorage.setItem('tablet_sfx', String(enabled))
+    } catch {}
+  }
 
   const handleSetWallpaper = (id: WallpaperId) => {
     setWallpaper(id)
@@ -83,7 +96,7 @@ export function SystemSettingsProvider({ children }: { children: React.ReactNode
         darkMode,
         toggleDarkMode,
         soundEffects,
-        setSoundEffects,
+        setSoundEffects: handleSetSoundEffects,
         deviceBrightness,
         setDeviceBrightness,
       }}

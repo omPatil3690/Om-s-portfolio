@@ -1,18 +1,33 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { sounds } from '@/lib/sounds'
+import { useSystemSettings } from '@/context/SystemSettingsContext'
 
 interface BootSequenceProps {
   onBootComplete: () => void
+  audioBlocked?: boolean
+  onUnlockAudio?: () => void
 }
 
-export default function BootSequence({ onBootComplete }: BootSequenceProps) {
+export default function BootSequence({
+  onBootComplete,
+  audioBlocked = false,
+  onUnlockAudio,
+}: BootSequenceProps) {
   const [filledBlocks, setFilledBlocks] = useState(0)
   const [secondsRemaining, setSecondsRemaining] = useState(4)
   const [isPaused, setIsPaused] = useState(false)
   const totalBlocks = 12
   const isPausedRef = useRef(false)
   isPausedRef.current = isPaused
+  const { soundEffects } = useSystemSettings()
+
+  useEffect(() => {
+    if (soundEffects && !audioBlocked && filledBlocks > 0) {
+      sounds.playBootTick(filledBlocks, totalBlocks)
+    }
+  }, [filledBlocks, soundEffects, audioBlocked])
 
   useEffect(() => {
     // Total duration around 3.5 - 4 seconds
@@ -127,8 +142,8 @@ export default function BootSequence({ onBootComplete }: BootSequenceProps) {
           </div>
         </div>
 
-        {/* Footer controls: Pause hint + Skip button */}
-        <div className="flex justify-between items-center text-[10px] sm:text-[11px] font-mono pt-1 text-slate-400">
+        {/* Footer controls: Pause hint + Audio unlock hint + Skip button */}
+        <div className="flex flex-wrap justify-between items-center gap-2 text-[10px] sm:text-[11px] font-mono pt-1 text-slate-400">
           <span className="flex items-center gap-1.5">
             {isPaused ? (
               <span className="text-amber-400 font-bold">⏸ Paused (reading mode)</span>
@@ -137,12 +152,24 @@ export default function BootSequence({ onBootComplete }: BootSequenceProps) {
             )}
           </span>
 
-          <button
-            onClick={handleSkip}
-            className="hover:text-amber-400 tracking-wider uppercase font-semibold underline underline-offset-2 transition-colors cursor-pointer"
-          >
-            SKIP
-          </button>
+          <div className="flex items-center gap-3">
+            {soundEffects && audioBlocked && (
+              <button
+                type="button"
+                onClick={onUnlockAudio}
+                className="text-amber-300/90 hover:text-amber-200 bg-amber-500/10 border border-amber-400/30 px-2 py-0.5 rounded-full text-[10px] animate-pulse cursor-pointer"
+                title="Browsers mute audio until you click — click to enable boot sound"
+              >
+                🔇 Tap for sound
+              </button>
+            )}
+            <button
+              onClick={handleSkip}
+              className="hover:text-amber-400 tracking-wider uppercase font-semibold underline underline-offset-2 transition-colors cursor-pointer"
+            >
+              SKIP
+            </button>
+          </div>
         </div>
       </div>
     </div>

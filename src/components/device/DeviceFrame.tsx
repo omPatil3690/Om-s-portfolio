@@ -139,7 +139,9 @@ function KioskTablet() {
   const [powerOn, setPowerOn] = useState<boolean>(() => Boolean(openApp))
   const [isBooting, setIsBooting] = useState<boolean>(() => Boolean(openApp))
   const [isPoweringOff, setIsPoweringOff] = useState<boolean>(false)
+  const [audioBlocked, setAudioBlocked] = useState<boolean>(false)
   const prevOpenAppRef = useRef<string | null>(openApp)
+  const initialBootHandledRef = useRef<boolean>(false)
 
   const { soundEffects, setSoundEffects, deviceBrightness, darkMode } = useSystemSettings()
 
@@ -147,20 +149,68 @@ function KioskTablet() {
     setIsBooting(false)
   }, [])
 
+  const handleUnlockAudio = useCallback(async () => {
+    const unlocked = await sounds.unlock()
+    if (unlocked) {
+      setAudioBlocked(false)
+      if (isBooting && soundEffects) {
+        sounds.playCrtOn()
+      }
+    }
+  }, [isBooting, soundEffects])
+
+  // On initial mount (e.g. direct deep link /contact), attempt CRT boot chime and track autoplay lock
+  useEffect(() => {
+    if (initialBootHandledRef.current) return
+    initialBootHandledRef.current = true
+
+    if (powerOn && isBooting) {
+      const blocked = sounds.isBlocked()
+      setAudioBlocked(blocked)
+      if (soundEffects && !blocked) {
+        sounds.playCrtOn()
+      }
+    }
+  }, [powerOn, isBooting, soundEffects])
+
+  // Unlock Web Audio on first user interaction when browser blocked autoplay
+  useEffect(() => {
+    if (!audioBlocked || !soundEffects) return
+
+    const unlockOnGesture = () => {
+      void handleUnlockAudio()
+    }
+
+    window.addEventListener('pointerdown', unlockOnGesture, { once: true, capture: true })
+    window.addEventListener('keydown', unlockOnGesture, { once: true, capture: true })
+    return () => {
+      window.removeEventListener('pointerdown', unlockOnGesture, { capture: true })
+      window.removeEventListener('keydown', unlockOnGesture, { capture: true })
+    }
+  }, [audioBlocked, soundEffects, handleUnlockAudio])
+
   // Auto-power ON and play boot sequence if navigating to a section route while powered OFF
   useEffect(() => {
     if (openApp && openApp !== prevOpenAppRef.current && !powerOn && !isPoweringOff) {
       setPowerOn(true)
       setIsBooting(true)
+      const blocked = sounds.isBlocked()
+      setAudioBlocked(blocked)
+      if (soundEffects && !blocked) {
+        sounds.playCrtOn()
+      }
     }
     prevOpenAppRef.current = openApp
-  }, [openApp, powerOn, isPoweringOff])
+  }, [openApp, powerOn, isPoweringOff, soundEffects])
 
   const handleTogglePower = () => {
-    sounds.playPowerClick()
+    void sounds.unlock().then((ok) => {
+      if (ok) setAudioBlocked(false)
+    })
+    if (soundEffects) sounds.playPowerClick()
 
     if (!powerOn) {
-      sounds.playCrtOn()
+      if (soundEffects) sounds.playCrtOn()
       setPowerOn(true)
       setIsBooting(true)
     } else {
@@ -407,7 +457,11 @@ function KioskTablet() {
               {powerOn && (
                 <>
                   {isBooting ? (
-                    <BootSequence onBootComplete={handleBootComplete} />
+                    <BootSequence
+                      onBootComplete={handleBootComplete}
+                      audioBlocked={audioBlocked}
+                      onUnlockAudio={handleUnlockAudio}
+                    />
                   ) : (
                     <>
                       {!openApp ? (
