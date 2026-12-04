@@ -15,7 +15,7 @@ import { SystemSettingsProvider, useSystemSettings } from '@/context/SystemSetti
 // ─── High-Fidelity Earth with Continents, Clouds, Night Lights & Rayleigh Limb ─
 function RealisticEarth() {
   return (
-    <div className="absolute top-4 right-5 sm:top-7 sm:right-12 md:right-16 pointer-events-none z-10 flex flex-col items-center">
+    <div className="absolute top-3 right-2 sm:top-4 sm:right-3 md:top-5 md:right-4 pointer-events-none z-10 flex flex-col items-center">
       <div className="relative">
         {/* Directional Sunlit Atmospheric Corona (upper-left lit side) */}
         <div
@@ -28,7 +28,7 @@ function RealisticEarth() {
 
         {/* Earth Sphere */}
         <div
-          className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full relative overflow-hidden"
+          className="w-20 h-20 md:w-24 md:h-24 xl:w-28 xl:h-28 rounded-full relative overflow-hidden"
           style={{
             background:
               'radial-gradient(circle at 28% 25%, #38bdf8 0%, #0284c7 26%, #075985 52%, #0c2461 76%, #020617 100%)',
@@ -170,7 +170,7 @@ function RealisticEarth() {
 // ─── Distant Natural Moon Entity in Upper-Left ───────────────────────────────
 function DistantMoon() {
   return (
-    <div className="absolute top-8 left-8 sm:top-12 sm:left-20 pointer-events-none z-10 flex flex-col items-center opacity-85">
+    <div className="absolute top-6 left-4 md:top-16 md:left-6 pointer-events-none z-10 flex flex-col items-center opacity-85">
       <div
         className="w-10 h-10 sm:w-12 sm:h-12 rounded-full relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)]"
         style={{
@@ -812,8 +812,8 @@ function KioskTablet() {
                 : 'rounded-[16px] sm:rounded-[22px] p-1.5 sm:p-2.5 bg-[#1b202c]'
             }`}
             style={{
-              width: isFullscreen ? '100vw' : 'min(1320px, 97vw)',
-              height: isFullscreen ? '100vh' : 'min(820px, 90vh)',
+              width: isFullscreen ? '100vw' : 'min(1200px, 84vw)',
+              height: isFullscreen ? '100vh' : 'min(780px, 86vh)',
               backgroundImage: isFullscreen ? 'none' : 'linear-gradient(160deg, #2a3142 0%, #1c212d 50%, #131720 100%)',
               border: isFullscreen ? 'none' : '1.5px solid rgba(234, 179, 8, 0.3)',
               boxShadow: isFullscreen
