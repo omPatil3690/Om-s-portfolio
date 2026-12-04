@@ -12,9 +12,9 @@ export default function SectionContact() {
   }
 
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-5 text-slate-200">
-      <div className="text-center pt-1 sm:pt-2 max-w-md mx-auto">
-        <h2 className="text-lg sm:text-xl font-bold font-mono text-amber-200">In [Contact]: Let&apos;s Connect</h2>
+    <div className="app-screen flex-1 overflow-y-auto p-4 md:p-8 space-y-4 md:space-y-5 text-slate-200">
+      <div className="text-center pt-1 md:pt-2 max-w-md mx-auto">
+        <h2 className="text-base md:text-xl font-bold font-mono text-amber-200">In [Contact]: Let&apos;s Connect</h2>
         <p className="text-xs text-slate-300 mt-1 font-mono leading-relaxed">
           Open to research collaborations, AI engineering roles, and discussions on multimodal / distributed AI systems.
         </p>

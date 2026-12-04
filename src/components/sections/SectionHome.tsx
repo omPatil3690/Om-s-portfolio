@@ -2,9 +2,9 @@
 
 export default function SectionHome() {
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 text-slate-200">
+    <div className="app-screen flex-1 overflow-y-auto p-4 md:p-8 space-y-4 md:space-y-6 text-slate-200">
       {/* Top Banner: Jupyter Markdown Cell */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-center bg-[#131722]/80 rounded-2xl p-4 sm:p-6 border border-amber-500/25 shadow-lg relative overflow-hidden backdrop-blur-sm">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 items-center bg-[#131722]/80 rounded-2xl p-4 md:p-6 border border-amber-500/25 shadow-lg relative overflow-hidden backdrop-blur-sm">
         <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
 
         {/* Profile Card */}

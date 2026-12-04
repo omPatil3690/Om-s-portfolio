@@ -316,10 +316,10 @@ function KioskTablet() {
               ⚡
             </div>
             <div>
-              <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-amber-300/70 font-semibold">
+              <p className="text-xs md:text-sm font-mono uppercase tracking-widest text-amber-300/70 font-semibold">
                 System Standby
               </p>
-              <p className="text-[11px] sm:text-xs font-mono text-slate-400 mt-1 max-w-[260px] sm:max-w-none mx-auto">
+              <p className="text-[11px] md:text-xs font-mono text-slate-400 mt-1 max-w-[260px] md:max-w-none mx-auto">
                 {standbyInstruction}
               </p>
             </div>

@@ -25,7 +25,7 @@ export default function SectionSettings() {
   }
 
   return (
-    <div className="app-screen flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 text-slate-200">
+    <div className="app-screen flex-1 overflow-y-auto p-4 md:p-8 space-y-4 md:space-y-6 text-slate-200">
       <div className="flex justify-between items-center pb-3 border-b border-amber-500/20">
         <div>
           <h2 className="text-lg font-bold font-mono text-amber-200">In [11]: System Preferences</h2>
@@ -102,7 +102,7 @@ export default function SectionSettings() {
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>Orbital Workstation Diagnostics</span>
         </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-3 text-xs font-mono">
           <div className="bg-black/30 p-2.5 rounded-xl border border-white/5">
             <span className="text-[10px] text-slate-400 block">Orbit Altitude</span>
             <span className="text-amber-200 font-semibold">408 km (LEO)</span>

@@ -54,7 +54,7 @@ export default function BootSequence({ onBootComplete }: BootSequenceProps) {
   }
 
   return (
-    <div className="w-full h-full flex items-center justify-center p-3 sm:p-8 bg-[#090b10] select-none relative overflow-y-auto app-screen">
+    <div className="w-full h-full flex flex-col p-3 md:p-8 bg-[#090b10] select-none relative overflow-y-auto app-screen">
       {/* Perspective 3D Grid on Background like Reference */}
       <div
         className="absolute inset-0 pointer-events-none opacity-20"
@@ -77,12 +77,12 @@ export default function BootSequence({ onBootComplete }: BootSequenceProps) {
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative z-10 max-w-xl w-full bg-[#15171d]/95 border border-white/10 rounded-xl p-4 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col space-y-4 sm:space-y-6 text-left backdrop-blur-md my-auto"
+        className="relative z-10 max-w-xl w-full bg-[#15171d]/95 border border-white/10 rounded-xl p-4 md:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col space-y-4 md:space-y-6 text-left backdrop-blur-md my-auto mx-auto"
       >
         {/* Top Header: Photo Box + Name + Subtitle */}
-        <div className="flex items-start gap-3 sm:gap-5">
+        <div className="flex items-start gap-3 md:gap-5">
           {/* Avatar / Photo Frame (Notched Stamp Border like reference) */}
-          <div className="relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 bg-[#1c202a] border-2 border-white/80 p-0.5 rounded-sm shadow-md overflow-hidden flex items-center justify-center">
+          <div className="relative flex-shrink-0 w-14 h-14 md:w-20 md:h-20 bg-[#1c202a] border-2 border-white/80 p-0.5 rounded-sm shadow-md overflow-hidden flex items-center justify-center">
             {/* Stamp decorative notches */}
             <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-1.5 bg-[#15171d] rounded-b-full border border-white/60" />
             <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-1.5 bg-[#15171d] rounded-t-full border border-white/60" />
@@ -94,35 +94,35 @@ export default function BootSequence({ onBootComplete }: BootSequenceProps) {
           </div>
 
           {/* Name & Subtitle */}
-          <div className="space-y-1">
-            <h1 className="text-xl sm:text-2xl font-serif font-bold text-white tracking-wide">
+          <div className="space-y-1 min-w-0">
+            <h1 className="text-lg md:text-2xl font-serif font-bold text-white tracking-wide">
               Om Patil
             </h1>
-            <p className="text-[10px] sm:text-[11px] font-mono tracking-wider text-amber-400/90 uppercase font-medium">
-              APPLIED AI RESEARCHER · MULTIMODAL & FEDERATED LEARNING · CSE (AI & ML)
+            <p className="text-[9.5px] md:text-[11px] font-mono tracking-wider text-amber-400/90 uppercase font-medium leading-snug">
+              APPLIED AI RESEARCHER · MULTIMODAL &amp; FEDERATED LEARNING · CSE (AI &amp; ML)
             </p>
           </div>
         </div>
 
-        {/* Bio Paragraphs (Matching exact tone & structure) */}
-        <div className="space-y-3 text-xs sm:text-[13px] leading-relaxed text-slate-300">
+        {/* Bio Paragraphs */}
+        <div className="space-y-2.5 md:space-y-3 text-[11.5px] md:text-[13px] leading-relaxed text-slate-300">
           <p>
             I am an undergraduate at <span className="text-white font-semibold">IIIT Nagpur</span> studying how intelligent multimodal systems actually work — from training foundation vision-language models to investigating adversarial boundaries and decentralized federated learning.
           </p>
-          <p className="text-[11px] sm:text-xs text-slate-400 font-mono">
+          <p className="text-[10.5px] md:text-xs text-slate-400 font-mono">
             IIIT Nagpur · B.Tech in Computer Science and Engineering, Artificial Intelligence and Machine Learning · Expected 2027 · CGPA 9.35/10
           </p>
         </div>
 
         {/* ─── RETRO 8-BIT SEGMENTED LOADING BAR ─── */}
-        <div className="pt-2 flex flex-col items-center space-y-3">
+        <div className="pt-1 md:pt-2 flex flex-col items-center space-y-2.5 md:space-y-3">
           {/* Pixelated "LOADING. ." Label */}
-          <div className="text-amber-500 font-mono font-black text-sm tracking-[0.25em] uppercase select-none animate-pulse">
+          <div className="text-amber-500 font-mono font-black text-xs md:text-sm tracking-[0.25em] uppercase select-none animate-pulse">
             LOADING . .
           </div>
 
           {/* Chunky Pixelated Outer Border Container */}
-          <div className="w-full max-w-md h-9 sm:h-11 border-2 sm:border-3 border-amber-500 bg-[#0e1017] p-1 flex gap-1 rounded-sm shadow-[0_0_15px_rgba(234,179,8,0.3)]">
+          <div className="w-full max-w-md h-8 md:h-11 border-2 md:border-3 border-amber-500 bg-[#0e1017] p-1 flex gap-1 rounded-sm shadow-[0_0_15px_rgba(234,179,8,0.3)]">
             {Array.from({ length: totalBlocks }).map((_, i) => (
               <div
                 key={i}
@@ -137,7 +137,7 @@ export default function BootSequence({ onBootComplete }: BootSequenceProps) {
         </div>
 
         {/* Footer controls: Pause hint + Skip button */}
-        <div className="flex justify-between items-center text-[10px] sm:text-[11px] font-mono pt-1 text-slate-400">
+        <div className="flex justify-between items-center text-[10px] md:text-[11px] font-mono pt-1 text-slate-400 gap-2">
           <span className="flex items-center gap-1.5">
             {isPaused ? (
               <span className="text-amber-400 font-bold">⏸ Paused (reading mode)</span>
