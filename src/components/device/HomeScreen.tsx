@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { appIcons } from '@/data/apps'
 import { sounds } from '@/lib/sounds'
 import { useSystemSettings } from '@/context/SystemSettingsContext'
+import SectionIcon from '@/components/icons/SectionIcon'
 
 interface AppIconProps {
   icon: (typeof appIcons)[0]
@@ -27,23 +28,39 @@ function AppIconItem({ icon, soundEffects, index }: AppIconProps) {
       style={{ animationDelay: `${index * 25}ms` }}
       aria-label={`Open ${icon.label}`}
     >
-      {/* Icon Card: Compact inside iPhone (< md), larger on Desktop (>= md) */}
+      {/* Icon Card: Rich Brushed Gold Squircle with Luminous Section Logo */}
       <div
         className="
-          w-12 h-12 md:w-[70px] md:h-[70px] rounded-2xl
-          bg-gradient-to-b from-[#1c2230] to-[#0e131d]
-          flex items-center justify-center text-2xl md:text-[34px]
-          border border-amber-500/20 group-hover:border-amber-400/80
-          shadow-[0_4px_16px_rgba(0,0,0,0.4)] group-hover:shadow-[0_0_24px_rgba(234,179,8,0.35)]
+          w-12 h-12 md:w-[74px] md:h-[74px] rounded-[16px] md:rounded-[20px]
+          bg-gradient-to-b from-[#262015] via-[#171410] to-[#0c0a08]
+          flex items-center justify-center
+          text-amber-400 group-hover:text-yellow-300
+          border border-amber-400/35 group-hover:border-amber-300/90
+          ring-1 ring-inset ring-amber-300/15
+          shadow-[0_6px_20px_rgba(0,0,0,0.55),inset_0_1px_12px_rgba(245,158,11,0.12)]
+          group-hover:shadow-[0_0_28px_rgba(245,158,11,0.45),inset_0_1px_14px_rgba(251,191,36,0.22)]
           transition-all duration-200 group-hover:scale-105 relative overflow-hidden
         "
       >
-        <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent opacity-80" />
-        <span className="transform transition-transform group-hover:scale-110 duration-200">{icon.emoji}</span>
+        {/* Radial warm gold spotlight inside tile */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-60 group-hover:opacity-90 transition-opacity"
+          style={{
+            background: 'radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.22) 0%, transparent 70%)',
+          }}
+        />
+        <div className="absolute top-0 left-2 right-2 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/80 to-transparent" />
+        <span className="hidden md:block absolute top-1.5 left-2 text-[8px] font-mono text-amber-400/65 group-hover:text-yellow-300 leading-none transition-colors">
+          {icon.id}
+        </span>
+        <SectionIcon
+          section={icon.section}
+          className="relative z-10 w-5 h-5 md:w-8 md:h-8 drop-shadow-[0_0_8px_rgba(245,158,11,0.5)] transform transition-transform duration-200 group-hover:scale-110"
+        />
       </div>
 
       {/* Label */}
-      <span className="w-full px-0.5 text-[10.5px] md:text-[13px] font-mono font-medium text-amber-100/90 group-hover:text-amber-300 text-center leading-tight tracking-tight truncate transition-colors">
+      <span className="w-full px-0.5 text-[10.5px] md:text-[13px] font-mono font-medium text-amber-200/90 group-hover:text-amber-300 text-center leading-tight tracking-tight truncate transition-colors">
         {icon.label}
       </span>
     </Link>
@@ -76,12 +93,6 @@ export default function HomeScreen() {
         <p className="text-[10px] md:text-sm text-amber-200/80 font-mono tracking-wide mt-0.5 md:mt-1 truncate">
           B.Tech CSE (AIML) @ IIIT Nagpur · 9.35 CGPA
         </p>
-
-        {/* Instruction pill */}
-        <div className="mt-1.5 md:mt-2.5 inline-flex items-center gap-1.5 bg-amber-400/10 border border-amber-400/25 px-2.5 md:px-3 py-0.5 md:py-1 rounded-full text-[9.5px] md:text-[11px] font-mono text-amber-300">
-          <span>⚡</span>
-          <span>Tap any module below to inspect</span>
-        </div>
       </div>
 
       {/* App Grid — Fixed 3 columns inside iPhone (< md), 6 columns on Desktop (>= md) */}

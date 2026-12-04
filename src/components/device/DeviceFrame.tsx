@@ -7,6 +7,7 @@ import NavBar from '@/components/device/NavBar'
 import HomeScreen from '@/components/device/HomeScreen'
 import AppScreen from '@/components/device/AppScreen'
 import BootSequence from '@/components/device/BootSequence'
+import SectionIcon from '@/components/icons/SectionIcon'
 import { appIcons } from '@/data/apps'
 import { sounds } from '@/lib/sounds'
 import { SystemSettingsProvider, useSystemSettings } from '@/context/SystemSettingsContext'
@@ -126,8 +127,8 @@ function OrbitalSatellite() {
   )
 }
 
-// ─── Shared Stylized Apple Logo SVG ───────────────────────────────────────────
-function AppleLogoIcon({ className = '', size = 22 }: { className?: string; size?: number }) {
+// ─── Shared Stylized Power Logo SVG ───────────────────────────────────────────
+function PowerLogoIcon({ className = '', size = 22 }: { className?: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
       <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.64 1.35-.57.66-1.06 1.73-.93 2.76 1 .08 2.03-.51 2.65-1.26z" />
@@ -329,7 +330,7 @@ function KioskTablet() {
             <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-20 animate-bounce">
               <div className="bg-amber-400 text-black px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-tight shadow-[0_0_20px_rgba(234,179,8,0.9)] flex items-center gap-1 border border-yellow-200 whitespace-nowrap">
                 <span>⚡</span>
-                <span>Tap Apple sign below to turn ON</span>
+                <span>Tap the logo below to turn ON</span>
               </div>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="text-amber-400 -mt-1 drop-shadow-[0_2px_8px_rgba(234,179,8,0.8)]">
                 <path d="M12 21l-8-9h5V3h6v9h5l-8 9z" />
@@ -389,8 +390,8 @@ function KioskTablet() {
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl p-2 rounded-xl bg-amber-400/10 border border-amber-400/25">
-                        {activeAppMeta ? activeAppMeta.emoji : '🖥️'}
+                      <span className="p-2 rounded-xl bg-amber-400/10 border border-amber-400/25 text-amber-300 flex-shrink-0">
+                        <SectionIcon section={activeAppMeta ? activeAppMeta.section : 'home'} className="w-6 h-6" />
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-bold font-mono text-amber-200 truncate">
@@ -430,13 +431,13 @@ function KioskTablet() {
                         <button
                           key={app.id}
                           onClick={() => handleSwitchWindow(app.section)}
-                          className={`p-2 rounded-xl border text-left flex flex-col gap-1 transition-all cursor-pointer ${
+                          className={`p-2 rounded-xl border text-left flex flex-col gap-1.5 transition-all cursor-pointer ${
                             isCurrent
                               ? 'bg-amber-400/15 border-amber-400 text-amber-200'
                               : 'bg-[#111621] border-white/10 hover:border-amber-400/40 text-slate-300'
                           }`}
                         >
-                          <span className="text-lg">{app.emoji}</span>
+                          <SectionIcon section={app.section} className="w-4 h-4 text-amber-300" />
                           <span className="text-[10px] font-mono font-medium truncate w-full">{app.label}</span>
                         </button>
                       )
@@ -575,14 +576,7 @@ function KioskTablet() {
         </div>
       )}
 
-      {/* Right side Mission Badge (Desktop only) */}
-      {!isFullscreen && (
-        <div className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 bg-black/85 border-l-2 border-amber-400 text-amber-300 px-2 py-3.5 rounded-l-md text-[9px] font-mono tracking-widest uppercase items-center [writing-mode:vertical-rl] rotate-180 z-40 shadow-2xl backdrop-blur-md">
-          ISRO SIH FINALIST · CGPA 9.35
-        </div>
-      )}
-
-      {/* ─── MOBILE VIEW (< 768px): SLEEK IPHONE WITH BACK / APPLE POWER / CURRENT WINDOW BAR ─── */}
+      {/* ─── MOBILE VIEW (< 768px): SLEEK PHONE WITH BACK / POWER LOGO / CURRENT WINDOW BAR ─── */}
       <div className={`flex md:hidden relative items-center justify-center z-20 ${isFullscreen ? 'w-full h-full' : 'p-2'}`}>
         <div
           className={`relative flex flex-col ${
@@ -642,10 +636,10 @@ function KioskTablet() {
 
             {/* Active Mobile Display Viewport */}
             <div className="flex-1 min-h-0 flex flex-col overflow-hidden relative">
-              {renderScreenViewport('Power is OFF · Tap the Apple sign below to turn ON', true)}
+              {renderScreenViewport('Power is OFF · Tap the logo below to turn ON', true)}
             </div>
 
-            {/* Mobile Hardware-Style 3-Button Bar: Back | Apple Sign (Power) | Current Window */}
+            {/* Mobile Hardware-Style 3-Button Bar: Back | Power Logo | Current Window */}
             <div className="flex-shrink-0 bg-[#090c14] border-t border-amber-500/20 px-4 pt-2 pb-2 flex flex-col items-center gap-1.5 select-none">
               <div className="w-full grid grid-cols-3 items-center justify-items-center">
                 {/* Left: Back Button */}
@@ -667,7 +661,7 @@ function KioskTablet() {
                   <span>BACK</span>
                 </button>
 
-                {/* Center: Apple Power Sign */}
+                {/* Center: Power Logo */}
                 <button
                   type="button"
                   onClick={handleTogglePower}
@@ -679,7 +673,7 @@ function KioskTablet() {
                   aria-label={powerOn ? 'Turn off phone' : 'Turn on phone'}
                   title={powerOn ? 'Tap to turn OFF' : 'Tap to turn ON'}
                 >
-                  <AppleLogoIcon
+                  <PowerLogoIcon
                     size={21}
                     className={powerOn ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.9)]' : ''}
                   />
@@ -724,7 +718,7 @@ function KioskTablet() {
         </div>
       </div>
 
-      {/* ─── DESKTOP VIEW (>= 768px): MAXIMIZED MONITOR WITH APPLE LOGO ON STAND ─── */}
+      {/* ─── DESKTOP VIEW (>= 768px): MAXIMIZED MONITOR WITH POWER LOGO ON STAND ─── */}
       <div className={`hidden md:flex relative flex-col items-center z-20 ${isFullscreen ? 'w-full h-full' : 'pb-1 sm:pb-3'}`}>
         <div className={`relative flex items-center ${isFullscreen ? 'w-full h-full' : ''}`}>
           {/* Main Monitor Outer Housing */}
@@ -758,7 +752,7 @@ function KioskTablet() {
                 boxShadow: isFullscreen ? 'none' : 'inset 0 0 16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0,0,0,0.9)',
               }}
             >
-              {renderScreenViewport('Power is OFF · Press the Apple button on the desk stand below to power on', false)}
+              {renderScreenViewport('Power is OFF · Press the logo on the desk stand below to power on', false)}
             </div>
           </div>
 
@@ -784,7 +778,7 @@ function KioskTablet() {
           )}
         </div>
 
-        {/* ─── HEAVY DUTY METALLIC MONITOR STAND WITH EMBEDDED APPLE BUTTON ─── */}
+        {/* ─── HEAVY DUTY METALLIC MONITOR STAND WITH EMBEDDED POWER LOGO ─── */}
         {!isFullscreen && (
           <div className="relative flex flex-col items-center z-10 pointer-events-auto">
             {/* Stand Arm / Neck */}
@@ -799,7 +793,7 @@ function KioskTablet() {
               }}
             />
 
-            {/* Stand Base Plate with Center Apple Power Button */}
+            {/* Stand Base Plate with Center Power Logo Button */}
             <div
               className="relative flex items-center justify-center -mt-1 select-none"
               style={{
@@ -811,7 +805,7 @@ function KioskTablet() {
                 border: '1.5px solid rgba(234, 179, 8, 0.25)',
               }}
             >
-              {/* Apple Power Button Directly on the Stand Footing */}
+              {/* Power Logo Button Directly on the Stand Footing */}
               <button
                 onClick={handleTogglePower}
                 className={`group relative flex items-center gap-2 px-4 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
@@ -831,7 +825,7 @@ function KioskTablet() {
                   }`}
                 />
 
-                <AppleLogoIcon
+                <PowerLogoIcon
                   size={22}
                   className={`relative z-10 transition-transform duration-200 group-hover:scale-110 ${
                     powerOn ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.9)]' : 'opacity-80'
@@ -854,7 +848,7 @@ function KioskTablet() {
               <div className="absolute -top-14 sm:-top-16 flex flex-col items-center pointer-events-none z-50 animate-bounce">
                 <div className="bg-amber-400 text-black px-3.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-tight shadow-[0_0_20px_rgba(234,179,8,0.9)] flex items-center gap-1.5 border border-yellow-200">
                   <span>⚡</span>
-                  <span>Click Apple logo on stand to turn ON</span>
+                  <span>Click logo on stand to turn ON</span>
                 </div>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-amber-400 -mt-1 drop-shadow-[0_2px_8px_rgba(234,179,8,0.8)]">
                   <path d="M12 21l-8-9h5V3h6v9h5l-8 9z" />

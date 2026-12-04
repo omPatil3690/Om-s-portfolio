@@ -3,6 +3,7 @@
 import { appIcons } from '@/data/apps'
 import StatusBar from '@/components/device/StatusBar'
 import NavBar from '@/components/device/NavBar'
+import SectionIcon from '@/components/icons/SectionIcon'
 
 // Section components
 import SectionHome from '@/components/sections/SectionHome'
@@ -56,8 +57,10 @@ export default function AppScreen({ sectionId, onClose }: AppScreenProps) {
             In [{appMeta?.id}]:
           </span>
 
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-lg md:text-xl flex-shrink-0">{appMeta?.emoji}</span>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="p-1.5 rounded-lg bg-amber-400/10 border border-amber-400/25 text-amber-300 flex-shrink-0">
+              <SectionIcon section={appMeta?.section || sectionId} className="w-4 h-4 md:w-5 md:h-5" />
+            </span>
             <div className="min-w-0">
               <p className="text-xs md:text-base font-bold text-amber-200 tracking-tight leading-tight truncate">{appMeta?.label}</p>
               <p className="text-[10px] md:text-xs text-amber-400/60 font-mono leading-tight truncate">{appMeta?.description}</p>
