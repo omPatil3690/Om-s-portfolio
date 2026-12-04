@@ -12,73 +12,156 @@ import { appIcons } from '@/data/apps'
 import { sounds } from '@/lib/sounds'
 import { SystemSettingsProvider, useSystemSettings } from '@/context/SystemSettingsContext'
 
-// ─── High-Fidelity Earth with Atmospheric Corona & Clouds ─────────────────────
+// ─── High-Fidelity Earth with Continents, Clouds, Night Lights & Rayleigh Limb ─
 function RealisticEarth() {
   return (
-    <div className="absolute top-5 right-6 sm:top-8 sm:right-16 pointer-events-none z-10 flex flex-col items-center">
+    <div className="absolute top-4 right-5 sm:top-7 sm:right-12 md:right-16 pointer-events-none z-10 flex flex-col items-center">
       <div className="relative">
-        {/* Soft Blue Atmospheric Corona / Ozone Glow */}
+        {/* Directional Sunlit Atmospheric Corona (upper-left lit side) */}
         <div
-          className="absolute -inset-4 rounded-full pointer-events-none opacity-80 blur-lg"
+          className="absolute -inset-4 rounded-full pointer-events-none opacity-85 blur-xl"
           style={{
-            background: 'radial-gradient(circle, rgba(56, 189, 248, 0.6) 0%, rgba(37, 99, 235, 0.3) 60%, transparent 80%)',
+            background:
+              'radial-gradient(circle at 30% 28%, rgba(125, 211, 252, 0.55) 0%, rgba(37, 99, 235, 0.25) 55%, transparent 78%)',
           }}
         />
 
-        {/* Planet Sphere */}
+        {/* Earth Sphere */}
         <div
-          className="w-20 h-20 sm:w-28 sm:h-28 rounded-full relative overflow-hidden shadow-[0_0_55px_rgba(56,189,248,0.5)]"
+          className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full relative overflow-hidden"
           style={{
-            background: `
-              radial-gradient(circle at 30% 25%, #7dd3fc 0%, #38bdf8 15%, #0284c7 35%, #0369a1 55%, #1e3a8a 75%, #0a0f24 100%)
-            `,
+            background:
+              'radial-gradient(circle at 28% 25%, #38bdf8 0%, #0284c7 26%, #075985 52%, #0c2461 76%, #020617 100%)',
+            boxShadow:
+              'inset 2px 2px 10px rgba(186, 230, 253, 0.75), inset -8px -8px 20px rgba(2, 6, 23, 0.95), 0 0 38px rgba(56, 189, 248, 0.42)',
           }}
         >
-          {/* Continents & Landmass Shading */}
+          {/* Crisp Continents, Desert Belts & Polar Ice via Vector Layer */}
+          <svg
+            viewBox="0 0 120 120"
+            className="absolute inset-0 w-full h-full rotate-[-14deg]"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="earth-land-green" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#4ade80" stopOpacity="0.88" />
+                <stop offset="50%" stopColor="#16a34a" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#14532d" stopOpacity="0.9" />
+              </linearGradient>
+              <linearGradient id="earth-land-arid" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#d97706" stopOpacity="0.72" />
+                <stop offset="100%" stopColor="#92400e" stopOpacity="0.65" />
+              </linearGradient>
+            </defs>
+
+            {/* Arctic Polar Ice Cap */}
+            <path
+              d="M28 8 C46 2, 74 2, 92 8 C84 15, 70 16, 58 14 C44 16, 35 14, 28 8 Z"
+              fill="#e0f2fe"
+              opacity="0.75"
+            />
+
+            {/* Americas / Atlantic Basin West */}
+            <path
+              d="M16 24 C25 18, 36 20, 41 28 C44 34, 38 41, 33 46 C30 50, 32 54, 38 58 C46 63, 49 74, 43 86 C39 94, 34 102, 29 101 C26 95, 29 85, 26 76 C22 65, 14 57, 13 46 C12 37, 11 29, 16 24 Z"
+              fill="url(#earth-land-green)"
+            />
+
+            {/* Europe & Eurasia Ridge */}
+            <path
+              d="M53 20 C65 15, 86 17, 98 27 C106 34, 108 44, 101 49 C92 53, 86 48, 80 54 C76 58, 72 52, 68 46 C62 43, 55 41, 51 35 C48 30, 49 23, 53 20 Z"
+              fill="url(#earth-land-green)"
+            />
+
+            {/* Indian Subcontinent & Southeast Arc */}
+            <path
+              d="M78 52 C84 50, 91 54, 93 61 C90 68, 84 74, 80 71 C77 67, 75 58, 78 52 Z"
+              fill="url(#earth-land-green)"
+            />
+
+            {/* Africa & Arabian Plateau */}
+            <path
+              d="M52 44 C62 42, 72 47, 75 56 C77 65, 72 78, 65 88 C60 94, 54 90, 52 81 C50 72, 46 65, 45 57 C45 50, 48 45, 52 44 Z"
+              fill="url(#earth-land-green)"
+            />
+            {/* Sahara / Arid Belt */}
+            <path
+              d="M51 46 C60 44, 69 47, 72 54 C67 57, 56 57, 48 53 Z"
+              fill="url(#earth-land-arid)"
+            />
+
+            {/* Subtle Oceanic & Atmospheric Swirl Cloud Wisps */}
+            <path
+              d="M12 36 C28 29, 48 34, 66 28"
+              stroke="rgba(255,255,255,0.68)"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M22 52 C42 48, 62 56, 84 48"
+              stroke="rgba(255,255,255,0.62)"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M18 72 C36 67, 52 75, 72 68"
+              stroke="rgba(255,255,255,0.55)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M40 90 C56 85, 74 91, 90 83"
+              stroke="rgba(255,255,255,0.5)"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              fill="none"
+            />
+
+            {/* Warm City Lights on the Night Terminator Side */}
+            <g fill="#fbbf24" opacity="0.85">
+              <circle cx="83" cy="61" r="0.9" />
+              <circle cx="85" cy="64" r="0.7" />
+              <circle cx="81" cy="66" r="0.75" />
+              <circle cx="76" cy="46" r="0.85" />
+              <circle cx="89" cy="43" r="0.8" />
+              <circle cx="94" cy="47" r="0.9" />
+              <circle cx="67" cy="74" r="0.7" />
+            </g>
+          </svg>
+
+          {/* Soft Specular Sun Glint on Sunlit Ocean */}
           <div
-            className="absolute inset-0 opacity-75 mix-blend-overlay"
+            className="absolute top-[16%] left-[18%] w-[26%] h-[18%] rounded-full opacity-55 blur-[2px]"
             style={{
-              backgroundImage: `
-                radial-gradient(circle at 45% 30%, #15803d 10%, #166534 25%, transparent 40%),
-                radial-gradient(circle at 25% 65%, #15803d 12%, #166534 28%, transparent 45%),
-                radial-gradient(circle at 65% 55%, #ca8a04 8%, #166534 22%, transparent 38%)
-              `,
+              background: 'radial-gradient(circle, rgba(224,242,254,0.9) 0%, transparent 75%)',
             }}
           />
 
-          {/* Swirling White Cloud Belts */}
+          {/* Smooth Day-to-Night Terminator Shadow */}
           <div
-            className="absolute inset-0 opacity-75 mix-blend-screen"
+            className="absolute inset-0 rounded-full"
             style={{
-              backgroundImage: `
-                radial-gradient(ellipse 40px 18px at 30% 35%, rgba(255,255,255,0.85) 0%, transparent 80%),
-                radial-gradient(ellipse 50px 14px at 60% 45%, rgba(255,255,255,0.75) 0%, transparent 75%),
-                radial-gradient(ellipse 35px 12px at 45% 68%, rgba(255,255,255,0.8) 0%, transparent 70%),
-                radial-gradient(ellipse 60px 15px at 70% 25%, rgba(255,255,255,0.6) 0%, transparent 80%)
-              `,
+              background:
+                'radial-gradient(circle at 28% 28%, transparent 42%, rgba(2, 6, 23, 0.45) 64%, rgba(2, 6, 23, 0.94) 84%)',
             }}
           />
 
-          {/* Deep Shadow Terminator */}
+          {/* Crisp Blue Rayleigh Atmosphere Rim */}
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 rounded-full pointer-events-none"
             style={{
-              background: 'linear-gradient(125deg, transparent 40%, rgba(2, 6, 23, 0.45) 60%, rgba(2, 6, 23, 0.96) 85%)',
-            }}
-          />
-
-          {/* Specular Sun Glint on Ocean */}
-          <div
-            className="absolute top-3 left-4 w-6 h-4 rounded-full opacity-60 blur-[1px]"
-            style={{
-              background: 'radial-gradient(circle, rgba(255,255,255,0.9) 0%, transparent 80%)',
+              boxShadow:
+                'inset 2px 2px 6px rgba(125, 211, 252, 0.85), inset -1px -1px 5px rgba(56, 189, 248, 0.25)',
             }}
           />
         </div>
       </div>
 
-      <span className="text-[9px] font-mono tracking-widest text-sky-200/60 uppercase mt-2.5 font-semibold">
-        PLANET EARTH
+      <span className="text-[9px] font-mono tracking-[0.25em] text-sky-200/65 uppercase mt-2 font-semibold">
+        EARTH
       </span>
     </div>
   )
