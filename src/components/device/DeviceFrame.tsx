@@ -15,7 +15,7 @@ import { SystemSettingsProvider, useSystemSettings } from '@/context/SystemSetti
 // ─── High-Fidelity Earth with Continents, Clouds, Night Lights & Rayleigh Limb ─
 function RealisticEarth() {
   return (
-    <div className="absolute top-3 right-2 sm:top-4 sm:right-3 md:top-5 md:right-4 pointer-events-none z-10 flex flex-col items-center">
+    <div className="absolute top-3 right-2 md:top-4 md:right-2.5 pointer-events-none z-10 flex flex-col items-center">
       <div className="relative">
         {/* Directional Sunlit Atmospheric Corona (upper-left lit side) */}
         <div
@@ -28,7 +28,7 @@ function RealisticEarth() {
 
         {/* Earth Sphere */}
         <div
-          className="w-20 h-20 md:w-24 md:h-24 xl:w-28 xl:h-28 rounded-full relative overflow-hidden"
+          className="w-20 h-20 md:w-24 md:h-24 rounded-full relative overflow-hidden"
           style={{
             background:
               'radial-gradient(circle at 28% 25%, #38bdf8 0%, #0284c7 26%, #075985 52%, #0c2461 76%, #020617 100%)',
@@ -812,8 +812,8 @@ function KioskTablet() {
                 : 'rounded-[16px] sm:rounded-[22px] p-1.5 sm:p-2.5 bg-[#1b202c]'
             }`}
             style={{
-              width: isFullscreen ? '100vw' : 'min(1200px, 84vw)',
-              height: isFullscreen ? '100vh' : 'min(780px, 86vh)',
+              width: isFullscreen ? '100vw' : 'min(1480px, calc(100vw - 216px))',
+              height: isFullscreen ? '100vh' : 'min(860px, calc(100vh - 108px))',
               backgroundImage: isFullscreen ? 'none' : 'linear-gradient(160deg, #2a3142 0%, #1c212d 50%, #131720 100%)',
               border: isFullscreen ? 'none' : '1.5px solid rgba(234, 179, 8, 0.3)',
               boxShadow: isFullscreen
