@@ -74,11 +74,11 @@ export default function SectionHome() {
         </div>
 
         <div className="flex items-center gap-4 text-xs font-mono text-amber-400/60">
-          <a href="https://linkedin.com/in/om-patil-3690" target="_blank" rel="noopener noreferrer" className="hover:text-amber-200">
+          <a href="https://www.linkedin.com/in/om-patil-a86ba6218" target="_blank" rel="noopener noreferrer" className="hover:text-amber-200">
             LinkedIn ↗
           </a>
           <span>·</span>
-          <a href="https://leetcode.com/u/ompatil3690/" target="_blank" rel="noopener noreferrer" className="hover:text-amber-200">
+          <a href="https://leetcode.com/u/Om_Patil9966/" target="_blank" rel="noopener noreferrer" className="hover:text-amber-200">
             LeetCode ↗
           </a>
           <span>·</span>

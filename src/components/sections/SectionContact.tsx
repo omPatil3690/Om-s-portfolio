@@ -201,8 +201,8 @@ export default function SectionContact() {
           {(
             [
               { label: 'GitHub', href: 'https://github.com/omPatil3690', type: 'github', handle: '@omPatil3690' },
-              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/om-patil-3690', type: 'linkedin', handle: 'in/om-patil-3690' },
-              { label: 'LeetCode', href: 'https://leetcode.com/u/ompatil3690/', type: 'leetcode', handle: 'ompatil3690' },
+              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/om-patil-a86ba6218', type: 'linkedin', handle: 'in/om-patil-a86ba6218' },
+              { label: 'LeetCode', href: 'https://leetcode.com/u/Om_Patil9966/', type: 'leetcode', handle: 'Om_Patil9966' },
             ] as const
           ).map((item) => (
             <a
