@@ -705,7 +705,7 @@ function KioskTablet() {
                   <span className="absolute top-0.5 left-0.5 w-1 h-1 rounded-full bg-sky-300/60" />
                 </div>
               </div>
-              <span className="text-[9px] font-mono text-amber-400/70">5G · 9.35</span>
+              <span className="text-[9px] font-mono text-amber-400/70">5G · 100%</span>
             </div>
 
             {/* Active Mobile Display Viewport */}

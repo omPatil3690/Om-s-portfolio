@@ -91,7 +91,7 @@ export default function HomeScreen() {
           OM PATIL · PORTFOLIO
         </h1>
         <p className="text-[10px] md:text-sm text-amber-200/80 font-mono tracking-wide mt-0.5 md:mt-1 truncate">
-          B.Tech CSE (AIML) @ IIIT Nagpur · 9.35 CGPA
+          B.Tech CSE (AIML) @ IIIT Nagpur
         </p>
       </div>
 
@@ -115,7 +115,7 @@ export default function HomeScreen() {
         <span className="hidden md:inline truncate max-w-[500px]">
           Multimodal Vision-Language · Federated Learning · SIH 2025 ISRO Finalist
         </span>
-        <span>9.35/10 CGPA</span>
+        <span>Python 3.11</span>
       </div>
     </div>
   )
