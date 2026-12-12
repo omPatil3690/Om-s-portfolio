@@ -650,15 +650,6 @@ function KioskTablet() {
         </>
       )}
 
-      {/* Top Left Branding Logo (Desktop only) */}
-      {!isFullscreen && (
-        <div className="hidden md:flex absolute top-5 left-8 z-40 items-center gap-2">
-          <div className="border border-amber-400/30 px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-md text-[11px] font-mono font-bold tracking-tight text-white shadow-xl">
-            OM / 3690 · ORBITAL
-          </div>
-        </div>
-      )}
-
       {/* ─── MOBILE VIEW (< 768px): SLEEK PHONE WITH BACK / POWER LOGO / CURRENT WINDOW BAR ─── */}
       <div className={`flex md:hidden relative items-center justify-center z-20 ${isFullscreen ? 'w-full h-full' : 'p-2'}`}>
         <div
