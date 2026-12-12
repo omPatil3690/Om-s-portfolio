@@ -225,11 +225,6 @@ export const miniProjects: MiniProject[] = [
     description: 'LangGraph planner with MCP tool calling, Neo4j graph retrieval, BM25 keyword search, Qdrant semantic search, and cross-encoder reranking for multi-hop enterprise reasoning.',
     tags: ['GenAI', 'LangGraph', 'Neo4j', 'Qdrant', 'RAG'],
   },
-  {
-    title: 'High-Performance CUDA & OpenMP Acceleration',
-    description: 'GPU-accelerated parallel kernels and multi-threaded CPU computing achieving up to 10x throughput improvements.',
-    tags: ['HPC', 'CUDA', 'C++', 'OpenMP'],
-  },
 ]
 
 export interface Reading {
