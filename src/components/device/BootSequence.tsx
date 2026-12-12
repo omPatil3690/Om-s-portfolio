@@ -140,7 +140,7 @@ export default function BootSequence({ onBootComplete }: BootSequenceProps) {
               Om Patil
             </h1>
             <p className="text-[9.5px] md:text-[11px] font-mono tracking-wider text-amber-400/90 uppercase font-medium leading-snug">
-              APPLIED AI RESEARCHER · MULTIMODAL &amp; FEDERATED LEARNING · CSE (AI &amp; ML)
+              ASPIRING AI RESEARCHER · DEEP LEARNING ENTHUSIAST · CSE (AI &amp; ML)
             </p>
           </div>
         </div>
