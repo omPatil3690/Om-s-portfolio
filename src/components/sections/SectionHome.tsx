@@ -22,15 +22,12 @@ export default function SectionHome() {
         </div>
 
         {/* Narrative bio */}
-        <div className="md:col-span-2 text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2.5 border-t md:border-t-0 md:border-l border-amber-500/15 pt-4 md:pt-0 md:pl-6">
+        <div className="md:col-span-2 text-xs md:text-sm text-slate-300 leading-relaxed space-y-2.5 border-t md:border-t-0 md:border-l border-amber-500/15 pt-4 md:pt-0 md:pl-6">
           <p>
             Researching and engineering at the cutting edge of{' '}
             <span className="font-semibold text-amber-300">Multimodal Vision-Language Models</span>,{' '}
             <span className="font-semibold text-amber-300">Federated AI</span>, and{' '}
             <span className="font-semibold text-amber-300">Autonomous Agentic Systems</span>.
-          </p>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            Published author (*Journal of the European Association for Potato Research*), 2x International Mathematics Olympiad Gold Medalist, and SIH 2025 National Finalist with an ISRO Special Mention Award.
           </p>
         </div>
       </div>
