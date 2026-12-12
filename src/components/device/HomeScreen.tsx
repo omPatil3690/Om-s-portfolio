@@ -113,7 +113,7 @@ export default function HomeScreen() {
       <div className="flex items-center justify-between px-2 md:px-3 text-[9px] md:text-[11px] text-amber-400/60 font-mono tracking-tight pb-0.5 border-t border-amber-500/10 pt-1.5 md:pt-2 flex-shrink-0">
         <span>● Kernel: Idle</span>
         <span className="hidden md:inline truncate max-w-[500px]">
-          Multimodal Vision-Language · Federated Learning · SIH 2025 ISRO Finalist
+          Deep Learning · Foundation Models · Agentic AI · SIH 2025 ISRO Finalist
         </span>
         <span>Python 3.11</span>
       </div>

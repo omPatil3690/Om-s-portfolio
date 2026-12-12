@@ -6,13 +6,14 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Om Patil — CSE-AIML, IIIT Nagpur | Portfolio',
   description:
-    'Portfolio of Om Patil — B.Tech in CSE (AIML) at IIIT Nagpur (CGPA 9.35/10, Top 1%). Specializing in Multimodal Vision-Language Models, Federated Learning, and Agentic AI Systems. Published researcher & SIH 2025 ISRO Special Mention Awardee.',
+    'Portfolio of Om Patil — B.Tech in CSE (AIML) at IIIT Nagpur (CGPA 9.35/10, Top 1%). Specializing in Deep Learning, Foundation Models, Multimodal AI, and Autonomous Agentic Systems. Published researcher & SIH 2025 ISRO Special Mention Awardee.',
   keywords: [
     'Om Patil',
     'IIIT Nagpur',
     'CSE AIML',
+    'Deep Learning',
+    'Foundation Models',
     'Multimodal AI',
-    'Federated Learning',
     'Vision Transformers',
     'BLIP',
     'AI Engineer',

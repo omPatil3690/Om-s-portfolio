@@ -148,7 +148,7 @@ export default function BootSequence({ onBootComplete }: BootSequenceProps) {
         {/* Bio Paragraphs */}
         <div className="space-y-2.5 md:space-y-3 text-[11.5px] md:text-[13px] leading-relaxed text-slate-300">
           <p>
-            I am an undergraduate at <span className="text-white font-semibold">IIIT Nagpur</span> studying how intelligent multimodal systems actually work — from training foundation vision-language models to investigating adversarial boundaries and decentralized federated learning.
+            I am an undergraduate at <span className="text-white font-semibold">IIIT Nagpur</span> studying how intelligent deep learning systems actually work — from training foundation and multimodal models to investigating adversarial robustness and autonomous agentic architectures.
           </p>
           <p className="text-[10.5px] md:text-xs text-slate-400 font-mono">
             IIIT Nagpur · B.Tech in Computer Science and Engineering, Artificial Intelligence and Machine Learning · Expected 2027 · CGPA 9.35/10
