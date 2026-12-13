@@ -56,10 +56,10 @@ export const certifications: Certification[] = [
     description: 'Computer vision, recurrent neural networks, hyperparameter optimization, and deployment.',
   },
   {
-    title: 'Deep Learning Specialization',
-    issuer: 'DeepLearning.AI / Coursera (Andrew Ng)',
-    date: '2023',
-    description: 'Neural networks, hyperparameter tuning, CNNs, Sequence Models, and Transformers.',
+    title: 'IBM Machine Learning Professional Certificate',
+    issuer: 'IBM / Coursera',
+    date: '2025',
+    description: 'Supervised & unsupervised learning, deep learning, reinforcement learning, and time series modeling.',
   },
   {
     title: 'Machine Learning Specialization',
