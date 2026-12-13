@@ -17,7 +17,6 @@ const educationTimeline = [
     period: '2021',
     highlight: 'Percentage: 98.6% · District Rank 1 (Kolhapur) · Top 1% in State',
     details: [
-      'Academic Honors: Two-time Gold Medalist in International Mathematics Olympiad.',
       'Extracurriculars: Best Delegate Award at IIMUN Model United Nations.',
     ],
   },
@@ -73,12 +72,12 @@ export default function SectionAcademic() {
         <h2 className="text-xs font-mono font-semibold text-amber-400 uppercase tracking-widest mb-3">
           Key Distinctions
         </h2>
-        <div className="grid grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           <div className="bg-[#131722]/60 rounded-2xl p-4 border border-amber-500/20 flex items-center gap-3">
-            <span className="text-3xl p-2 rounded-xl bg-amber-400/10 border border-amber-400/20">🥇</span>
+            <span className="text-3xl p-2 rounded-xl bg-amber-400/10 border border-amber-400/20">🏆</span>
             <div>
-              <p className="text-xs font-bold text-amber-200 font-mono">Math Olympiad</p>
-              <p className="text-[11px] text-slate-400 mt-0.5">2x International Gold Medalist</p>
+              <p className="text-xs font-bold text-amber-200 font-mono">District Rank 1 (AISSE)</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">98.6% · Top 1% in State</p>
             </div>
           </div>
           <div className="bg-[#131722]/60 rounded-2xl p-4 border border-amber-500/20 flex items-center gap-3">

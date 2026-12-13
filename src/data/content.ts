@@ -18,12 +18,6 @@ export const exams: Exam[] = [
     note: 'Equipped 120B parameter GPT-OSS with vision capabilities for ISRO Earth Observation data (Image Captioning & VQA).',
   },
   {
-    name: 'International Mathematics Olympiad',
-    year: 2020,
-    rank: 'Gold Medalist (2x)',
-    note: 'Awarded two gold medals in International Mathematics Olympiads.',
-  },
-  {
     name: 'AISSE (Class X) - Dr. D.Y. Patil Shantiniketan School',
     year: 2021,
     percentile: 98.6,

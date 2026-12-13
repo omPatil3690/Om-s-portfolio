@@ -34,10 +34,9 @@ export default function SectionHome() {
       </div>
 
       {/* Metric Cards Row */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
         {[
           { label: 'CGPA', value: '9.35 / 10', sub: 'Top 1% Standing', icon: '🎓' },
-          { label: 'Olympiad', value: '2x Gold', sub: 'Math Olympiads', icon: '🥇' },
           { label: 'Class X', value: '98.6%', sub: 'District Rank 1', icon: '🎯' },
           { label: 'Hackathon', value: 'SIH 2025', sub: 'ISRO Trophy', icon: '🚀' },
         ].map((s) => (
