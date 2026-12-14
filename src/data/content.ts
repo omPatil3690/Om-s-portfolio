@@ -95,6 +95,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'skin-lesion-classification',
+    title: 'Skin Lesion Classification (CompactGlobalNet)',
+    tagline: 'Deep Learning & XAI Dermoscopic Classifier on HAM10000 + Normal Skin (2025)',
+    heroEmoji: '🔬',
+    problem: 'Automated dermatological screening requires accurately separating 7 malignant and benign lesion classes (HAM10000: 10,015 dermoscopic images) plus healthy skin while preventing overfitting on high-resolution images.',
+    approach: 'Designed CompactGlobalNet, a custom TensorFlow/Keras CNN operating on 28×28 RGB inputs with class-imbalance oversampling and augmentation; benchmarked against Xception, Dual-CNN, EfficientNet-B0, ResNet-50, DenseNet-121, and ViT, paired with Grad-CAM visual heatmaps and natural language diagnostic explanations.',
+    stack: ['Python', 'TensorFlow', 'Keras', 'CNNs', 'Transfer Learning', 'Computer Vision', 'Scikit-learn'],
+    results: [
+      'CompactGlobalNet achieved 98.1% classification accuracy across the 7 HAM10000 diagnostic categories (akiec, bcc, bkl, df, mel, nv, vasc).',
+      'Integrated normal skin imagery (dry & oily skin types) to extend classification to 8 classes at 97.26% accuracy.',
+      'Experimentally validated that low-resolution 28×28 inputs significantly improved generalization, outperforming standard 224×224 pipelines by ~17%.',
+      'Built end-to-end Grad-CAM explainability overlays, natural language explanation output, and structured CSV reporting.',
+    ],
+    github: 'https://github.com/omPatil3690',
+    featured: true,
+  },
+  {
     id: 'potato-diagnosis',
     title: 'PotatoCapDS2026 & DAF-BLIP Diagnosis',
     tagline: 'Disease-Aware Vision-Language Framework for Agricultural Field Diagnosis',
@@ -107,6 +124,7 @@ export const projects: Project[] = [
       'Assessed across BLEU, METEOR, ROUGE-L, and CIDEr metrics with benchmark-setting caption accuracy.',
       'Co-authored research manuscript submitted for journal review.',
     ],
+    github: 'https://github.com/omPatil3690',
     featured: true,
   },
   {
@@ -122,6 +140,7 @@ export const projects: Project[] = [
       'Improved aggregated caption quality from BLEU 0.70 to 0.82 without centralized raw imagery storage.',
       'Co-authored preprint manuscript on privacy-preserving satellite image understanding.',
     ],
+    github: 'https://github.com/omPatil3690',
     featured: true,
   },
   {
@@ -136,6 +155,7 @@ export const projects: Project[] = [
       'Boosted retrieval recall from 76% to 89% and overall answer accuracy from 81% to ~93%.',
       'Cut retrieval context overhead by 60% with zero external API calls.',
     ],
+    github: 'https://github.com/omPatil3690',
     featured: true,
   },
   {
@@ -150,6 +170,7 @@ export const projects: Project[] = [
       'Balanced perturbation strength with radiological visual realism.',
       'Engineered automated cross-task human-in-the-loop review triggers.',
     ],
+    github: 'https://github.com/omPatil3690',
     featured: true,
   },
   {
@@ -164,6 +185,7 @@ export const projects: Project[] = [
       'Awarded Special Mention Trophy from ISRO evaluators at SIH 2025 national finals.',
       'Ranked in Top 7 of 140+ teams internally and competed against 50+ national finalist teams.',
     ],
+    github: 'https://github.com/omPatil3690',
     featured: true,
   },
 ]
