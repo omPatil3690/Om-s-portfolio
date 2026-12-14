@@ -63,35 +63,6 @@ export default function SectionIcon({ section, className = 'w-6 h-6' }: SectionI
         </svg>
       )
 
-    case 'exams':
-      // Precision rank scorecard & delta check
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect
-            x="4.5"
-            y="3.5"
-            width="15"
-            height="17"
-            rx="3"
-            className="fill-amber-400/25 stroke-current"
-            strokeWidth="1.75"
-          />
-          <path
-            d="M8.5 8.75l1.5 1.5 3-3"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M15 9.25h1.5M8.5 13.5h8M8.5 16.75h5.25"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-          />
-        </svg>
-      )
-
     case 'certifications':
       // Octagonal verified credential seal
       return (

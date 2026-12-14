@@ -28,7 +28,7 @@ export default function SectionSettings() {
     <div className="app-screen flex-1 overflow-y-auto p-4 md:p-8 space-y-4 md:space-y-6 text-slate-200">
       <div className="flex justify-between items-center pb-3 border-b border-amber-500/20">
         <div>
-          <h2 className="text-lg font-bold font-mono text-amber-200">In [11]: System Preferences</h2>
+          <h2 className="text-lg font-bold font-mono text-amber-200">In [10]: System Preferences</h2>
           <p className="text-xs font-mono text-amber-400/60 mt-0.5">
             Configure workstation display, audio feedback & kernel runtime
           </p>

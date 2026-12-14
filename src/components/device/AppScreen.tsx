@@ -8,7 +8,6 @@ import SectionIcon from '@/components/icons/SectionIcon'
 // Section components
 import SectionHome from '@/components/sections/SectionHome'
 import SectionAcademic from '@/components/sections/SectionAcademic'
-import SectionExams from '@/components/sections/SectionExams'
 import SectionCertifications from '@/components/sections/SectionCertifications'
 import SectionExperience from '@/components/sections/SectionExperience'
 import SectionProjects from '@/components/sections/SectionProjects'
@@ -22,7 +21,6 @@ import SectionSettings from '@/components/sections/SectionSettings'
 const SECTION_MAP: Record<string, React.ComponentType> = {
   home: SectionHome,
   academic: SectionAcademic,
-  exams: SectionExams,
   certifications: SectionCertifications,
   experience: SectionExperience,
   projects: SectionProjects,

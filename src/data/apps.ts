@@ -29,14 +29,6 @@ export const appIcons: AppIcon[] = [
   },
   {
     id: '02',
-    label: 'Exams',
-    emoji: '📋',
-    bgColor: 'from-indigo-500 to-purple-700',
-    section: 'exams',
-    description: 'Entrance exam ranks & scores',
-  },
-  {
-    id: '03',
     label: 'Certifications',
     emoji: '🏆',
     bgColor: 'from-amber-400 to-orange-600',
@@ -44,7 +36,7 @@ export const appIcons: AppIcon[] = [
     description: 'Verified credentials',
   },
   {
-    id: '04',
+    id: '03',
     label: 'Experience',
     emoji: '💼',
     bgColor: 'from-emerald-500 to-teal-700',
@@ -52,7 +44,7 @@ export const appIcons: AppIcon[] = [
     description: 'Internships & roles',
   },
   {
-    id: '05',
+    id: '04',
     label: 'Projects',
     emoji: '🚀',
     bgColor: 'from-orange-500 to-red-600',
@@ -60,7 +52,7 @@ export const appIcons: AppIcon[] = [
     description: 'Flagship builds',
   },
   {
-    id: '06',
+    id: '05',
     label: 'Mini Projects',
     emoji: '⚡',
     bgColor: 'from-yellow-400 to-orange-500',
@@ -68,7 +60,7 @@ export const appIcons: AppIcon[] = [
     description: 'Experiments & side builds',
   },
   {
-    id: '07',
+    id: '06',
     label: 'Reading Room',
     emoji: '📚',
     bgColor: 'from-rose-400 to-pink-700',
@@ -76,7 +68,7 @@ export const appIcons: AppIcon[] = [
     description: 'Papers, books & takeaways',
   },
   {
-    id: '08',
+    id: '07',
     label: 'Research',
     emoji: '🔬',
     bgColor: 'from-cyan-500 to-blue-700',
@@ -84,7 +76,7 @@ export const appIcons: AppIcon[] = [
     description: 'Interests & directions',
   },
   {
-    id: '09',
+    id: '08',
     label: 'Toolkit',
     emoji: '🛠',
     bgColor: 'from-violet-500 to-purple-800',
@@ -92,7 +84,7 @@ export const appIcons: AppIcon[] = [
     description: 'Languages, ML, GenAI, MLOps',
   },
   {
-    id: '10',
+    id: '09',
     label: 'Contact',
     emoji: '✉️',
     bgColor: 'from-green-400 to-emerald-700',
@@ -100,7 +92,7 @@ export const appIcons: AppIcon[] = [
     description: 'Get in touch',
   },
   {
-    id: '11',
+    id: '10',
     label: 'Settings',
     emoji: '⚙️',
     bgColor: 'from-gray-500 to-slate-800',

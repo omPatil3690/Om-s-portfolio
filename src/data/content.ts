@@ -1,32 +1,5 @@
 // ─── Real Content: Om Patil Portfolio ──────────────────────────────────────────
 
-export interface Exam {
-  name: string
-  year: number
-  rank?: string
-  percentile?: number
-  score?: string
-  note?: string
-}
-
-export const exams: Exam[] = [
-  {
-    name: 'Smart India Hackathon (SIH) 2025',
-    year: 2025,
-    rank: 'Top 7 of 140+ teams (Internal) / National Finalist',
-    score: 'Special Mention Trophy from ISRO Evaluators',
-    note: 'Equipped 120B parameter GPT-OSS with vision capabilities for ISRO Earth Observation data (Image Captioning & VQA).',
-  },
-  {
-    name: 'AISSE (Class X) - Dr. D.Y. Patil Shantiniketan School',
-    year: 2021,
-    percentile: 98.6,
-    score: '98.6%',
-    rank: 'District Topper & Top 1% in State',
-    note: 'Secured 1st rank in Kolhapur district and ranked in top 1% across Maharashtra state.',
-  },
-]
-
 export interface Certification {
   title: string
   issuer: string
