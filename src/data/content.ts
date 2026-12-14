@@ -95,6 +95,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'enterprise-knowledge-agent',
+    title: 'Enterprise Knowledge Agent',
+    tagline: 'Modular Multi-Platform Agentic AI with OKF, Hybrid Graph Retrieval & RBAC (2026)',
+    heroEmoji: '🕸️',
+    problem: 'Enterprise knowledge is scattered across disconnected tools with strict access permissions, and single-step RAG fails to reason across multi-hop relationships between documents, code, and tickets.',
+    approach: 'Designed a modular agentic AI architecture unifying 7 enterprise platforms (Google Drive, Gmail, GitHub, Confluence, Notion, Jira, Dropbox) into the Open Knowledge Format (OKF), combining BM25 keyword indexing, vector semantic search, cross-encoder reranking, Neo4j graph traversal, iterative LangGraph self-reflection loops, MCP tool calling, and RBAC filtering.',
+    stack: ['Python', 'LangGraph', 'MCP', 'Neo4j', 'BM25', 'Vector Embeddings'],
+    results: [
+      'Integrated 7 enterprise platforms through a unified connector layer normalizing heterogeneous data into Open Knowledge Format (OKF).',
+      'Engineered hybrid BM25 + vector retrieval with cross-encoder reranking and Neo4j graph traversal for multi-hop reasoning.',
+      'Built an agentic planning/execution layer featuring iterative self-reflection loops and MCP-based tool calling.',
+      'Enforced role-based access control (RBAC) and permission-aware retrieval so responses stay strictly grounded in authorized data.',
+    ],
+    github: 'https://github.com/omPatil3690',
+    featured: true,
+  },
+  {
     id: 'skin-lesion-classification',
     title: 'Skin Lesion Classification (CompactGlobalNet)',
     tagline: 'Deep Learning & XAI Dermoscopic Classifier on HAM10000 + Normal Skin (2025)',
@@ -208,11 +225,6 @@ export const miniProjects: MiniProject[] = [
     title: 'FinTrack — AI Finance Tracker',
     description: 'Full-stack AI-based finance tracking application supporting 10+ transaction categories, Clerk authentication, Neon serverless PostgreSQL, and Drizzle ORM.',
     tags: ['GenAI', 'Next.js', 'TypeScript', 'Clerk', 'PostgreSQL', 'Drizzle'],
-  },
-  {
-    title: 'Enterprise Knowledge Agent',
-    description: 'LangGraph planner with MCP tool calling, Neo4j graph retrieval, BM25 keyword search, Qdrant semantic search, and cross-encoder reranking for multi-hop enterprise reasoning.',
-    tags: ['GenAI', 'LangGraph', 'Neo4j', 'Qdrant', 'RAG'],
   },
 ]
 
