@@ -217,6 +217,13 @@ export interface MiniProject {
 
 export const miniProjects: MiniProject[] = [
   {
+    title: 'AI-Resume Builder (2025)',
+    description: 'Built and deployed a full-stack AI-powered resume builder with live preview, shareable links, and multi-template support (5+ templates, 10+ themes).',
+    tags: ['GenAI', 'Web', 'React', 'Node.js', 'Express', 'MongoDB', 'Redux', 'Gemini API'],
+    demo: 'https://ai-resume-studio-eight-theta.vercel.app/',
+    github: 'https://github.com/omPatil3690/AI-Resume-Builder.git',
+  },
+  {
     title: 'SwiftCourt — Sports Venue Booking Platform',
     description: 'Full-stack platform with multi-role dashboards (users, owners, admins) and Razorpay webhook verification ensuring 100% verified transactions.',
     tags: ['Web', 'React.js', 'Node.js', 'PostgreSQL', 'Express.js'],
