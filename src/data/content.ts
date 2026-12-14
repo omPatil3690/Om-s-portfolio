@@ -59,7 +59,7 @@ export const experiences: Experience[] = [
     duration: 'June 2026 – August 2026',
     location: 'Pune / Remote',
     impact: [
-      'Contributed to "Maya" — an enterprise autonomous product demo platform crawling web apps, constructing verified UI state graphs, and delivering live interactive product demos.',
+      'Contributed to "DemoCraft" — an enterprise autonomous product demo platform crawling web apps, constructing verified UI state graphs, and delivering live interactive product demos.',
       'Developed browser automation workflows using Playwright, FastAPI, and Agentic AI workflows for intelligent form interactions and adaptive follow-up engagement.',
       'Engineered AI safety guardrails and prompt injection defenses to prevent unauthorized agent actions or tampering with sensitive form data.',
       'Tackled production challenges: API rate limiting, token cost optimization, context reduction, and unnecessary LLM call reduction.',
@@ -259,7 +259,7 @@ export const researchInterests: ResearchInterest[] = [
   {
     theme: 'Autonomous Agentic Systems & Efficient Inference',
     description: 'Constructing multi-agent reasoning graphs (LangGraph, MCP), hybrid retrieval architectures, model quantization, and low-latency local inference pipelines.',
-    relatedProjects: ['Multimodal Local RAG', 'Enterprise Knowledge Agent', 'Maya (Invimatic)'],
+    relatedProjects: ['Multimodal Local RAG', 'Enterprise Knowledge Agent', 'DemoCraft (Invimatic)'],
   },
 ]
 
