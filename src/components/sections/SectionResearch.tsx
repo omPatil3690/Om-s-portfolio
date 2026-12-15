@@ -198,7 +198,7 @@ export default function SectionResearch() {
           Active Research Directions
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div className="space-y-3">
           {researchInterests.map((r, i) => (
             <div
               key={i}

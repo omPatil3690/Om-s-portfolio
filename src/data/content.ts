@@ -388,11 +388,6 @@ export const researchInterests: ResearchInterest[] = [
     description: 'Mitigating client drift, data heterogeneity, and non-IID distributions in collaborative distributed learning environments while preserving strict data locality.',
     relatedProjects: ['Federated Remote Sensing'],
   },
-  {
-    theme: 'Autonomous Agentic Systems & Efficient Inference',
-    description: 'Constructing multi-agent reasoning graphs (LangGraph, MCP), hybrid retrieval architectures, model quantization, and low-latency local inference pipelines.',
-    relatedProjects: ['Multimodal Local RAG', 'Enterprise Knowledge Agent', 'DemoCraft (Invimatic)'],
-  },
 ]
 
 export interface ToolCategory {
