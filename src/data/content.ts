@@ -275,6 +275,97 @@ export const readings: Reading[] = [
   },
 ]
 
+export interface ResearchMetric {
+  experiment: string
+  scope: string
+  resolution: string
+  result: string
+  takeaway: string
+}
+
+export interface ResearchWork {
+  id: string
+  title: string
+  year: string
+  subtitle: string
+  summary: string
+  github?: string
+  stack: string[]
+  metrics: ResearchMetric[]
+  highlights: string[]
+  diagnosticClasses: string[]
+  pipeline: string[]
+  modelsExplored: string[]
+  xaiAndNlg: string[]
+}
+
+export const researchWorks: ResearchWork[] = [
+  {
+    id: 'skin-lesion-research',
+    title: 'Skin Lesion Classification (CompactGlobalNet)',
+    year: '2025',
+    subtitle: 'Dermoscopic Deep Learning, Low-Resolution Generalization & Explainable AI (HAM10000)',
+    summary:
+      'Deep learning classification framework built on the HAM10000 dataset (10,015 dermoscopic images) and extended with healthy dry and oily skin imagery to support automated screening of malignant, benign, and normal skin categories.',
+    github: 'https://github.com/omPatil3690',
+    stack: ['Python', 'TensorFlow', 'Keras', 'CNNs', 'Transfer Learning', 'Computer Vision', 'Scikit-learn'],
+    metrics: [
+      {
+        experiment: 'CompactGlobalNet (Custom CNN)',
+        scope: 'HAM10000 (7 classes)',
+        resolution: '28×28',
+        result: '98.1%',
+        takeaway: 'Custom lightweight CNN engineered for high generalization on dermoscopic lesion classification.',
+      },
+      {
+        experiment: '8-Class Extended Classifier',
+        scope: 'HAM10000 + Normal Skin (dry & oily)',
+        resolution: '28×28',
+        result: '97.26%',
+        takeaway: 'Scales classification cleanly from 7 lesion pathologies to 8 classes including normal skin types.',
+      },
+      {
+        experiment: 'Resolution Generalization Study',
+        scope: '28×28 vs. 224×224',
+        resolution: '28×28 vs. 224×224',
+        result: '~17% higher',
+        takeaway: 'Experimentally validated that low-resolution 28×28 inputs outperformed standard 224×224 pipelines.',
+      },
+    ],
+    highlights: [
+      'Trained and evaluated on 10,015 HAM10000 dermoscopic images across 7 diagnostic categories covering malignant and benign lesions.',
+      'Designed custom TensorFlow/Keras CNN architecture (CompactGlobalNet) achieving 98.1% accuracy on HAM10000.',
+      'Integrated dry and oily normal skin datasets to scale the classifier to 8 classes at 97.26% accuracy.',
+      'Discovered & validated that 28×28 RGB inputs outperform standard 224×224 inputs by ~17% in generalization.',
+    ],
+    diagnosticClasses: [
+      'Actinic Keratoses (akiec)',
+      'Basal Cell Carcinoma (bcc)',
+      'Benign Keratosis (bkl)',
+      'Dermatofibroma (df)',
+      'Melanoma (mel)',
+      'Melanocytic Nevus (nv)',
+      'Vascular Lesion (vasc)',
+      'Normal Skin (Dry & Oily)',
+    ],
+    pipeline: [
+      'CSV Image Paths → Download → Resize (28×28 / 224×224), Class Balancing (RandomOverSampler / Focal Loss) & 0–360° Augmentation',
+      'Model Inference (CompactGlobalNet / Dual-CNN & Transfer CNNs / ViT) → Softmax Prediction & Confidence',
+      'Grad-CAM Heatmap Overlay + Natural Language Explanation → Structured CSV & Visual Explanation Export',
+    ],
+    modelsExplored: [
+      'CompactGlobalNet (Custom 28×28×3 CNN — 98.1% / 97.26%)',
+      'Xception, Dual-CNN, EfficientNet-B0, ResNet-50, DenseNet-121',
+      'Vision Transformer (google/vit-base-patch16-224-in21k)',
+    ],
+    xaiAndNlg: [
+      'Grad-CAM & SmoothGradCAM++ heatmap overlays with quantitative IoU & Pointing Game checks',
+      'LIME superpixel importance & SHAP metadata attribution (age, anatomical site)',
+      'Template & LLM-based Natural Language Explanation Generator outputting clinical CSV reports',
+    ],
+  },
+]
+
 export interface ResearchInterest {
   theme: string
   description: string
@@ -288,14 +379,14 @@ export const researchInterests: ResearchInterest[] = [
     relatedProjects: ['PotatoCapDS2026', 'Federated Remote Sensing', 'ISRO GPT-OSS120B'],
   },
   {
+    theme: 'Trustworthy & Explainable Medical AI',
+    description: 'Designing lightweight generalizable CNNs, adversarial generator-defender systems, Grad-CAM/XAI visual attribution, and cross-task consistency checks for dermatological screening and clinical imaging.',
+    relatedProjects: ['Skin Lesion Classification (CompactGlobalNet)', 'MedAdvR'],
+  },
+  {
     theme: 'Federated Learning & Non-IID Generalization',
     description: 'Mitigating client drift, data heterogeneity, and non-IID distributions in collaborative distributed learning environments while preserving strict data locality.',
     relatedProjects: ['Federated Remote Sensing'],
-  },
-  {
-    theme: 'Adversarial Robustness & Trustworthy Medical AI',
-    description: 'Developing generator-defender systems and cross-task consistency checks to safeguard medical image segmentation and clinical decision support from perturbations.',
-    relatedProjects: ['MedAdvR'],
   },
   {
     theme: 'Autonomous Agentic Systems & Efficient Inference',
