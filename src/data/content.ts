@@ -224,14 +224,18 @@ export const miniProjects: MiniProject[] = [
     github: 'https://github.com/omPatil3690/AI-Resume-Builder.git',
   },
   {
-    title: 'SwiftCourt — Sports Venue Booking Platform',
+    title: 'SwiftCourt — Sports Venue Booking Platform (2025)',
     description: 'Full-stack platform with multi-role dashboards (users, owners, admins) and Razorpay webhook verification ensuring 100% verified transactions.',
-    tags: ['Web', 'React.js', 'Node.js', 'PostgreSQL', 'Express.js'],
+    tags: ['Web', 'React.js', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL'],
+    demo: 'https://swift-court.vercel.app/',
+    github: 'https://github.com/omPatil3690/SwiftCourt',
   },
   {
-    title: 'FinTrack — AI Finance Tracker',
+    title: 'FinTrack — AI Finance Tracker (2025)',
     description: 'Full-stack AI-based finance tracking application supporting 10+ transaction categories, Clerk authentication, Neon serverless PostgreSQL, and Drizzle ORM.',
-    tags: ['GenAI', 'Next.js', 'TypeScript', 'Clerk', 'PostgreSQL', 'Drizzle'],
+    tags: ['GenAI', 'Web', 'Next.js', 'TypeScript', 'Clerk', 'PostgreSQL (Neon DB)', 'Drizzle ORM'],
+    demo: 'https://fin-track-ai-finance-tracker-pied.vercel.app/',
+    github: 'https://github.com/omPatil3690/FinTrack-AI-Finance-Tracker.git',
   },
 ]
 
