@@ -210,12 +210,25 @@ export const projects: Project[] = [
 export interface MiniProject {
   title: string
   description: string
+  highlights?: string[]
   tags: string[]
   github?: string
   demo?: string
 }
 
 export const miniProjects: MiniProject[] = [
+  {
+    title: 'ExamInsight.AI — Question Bank Generator (2025)',
+    description:
+      'AI-powered Hybrid RAG (FAISS vector + BM25 keyword retrieval) Document QA system built for semester exam prep and faculty pattern analysis across 50+ past question papers.',
+    highlights: [
+      'Improved answer relevance by 35% over standalone vector search via Hybrid RAG (FAISS + BM25).',
+      'Built an end-to-end PDF/OCR ingestion, semantic chunking, embedding, and indexing pipeline for 50+ question papers.',
+      'Enabled natural-language topic retrieval for students and historical topic-frequency analysis for faculty.',
+    ],
+    tags: ['GenAI', 'Python', 'LangChain', 'FAISS', 'BM25', 'OCR', 'Transformers'],
+    github: 'https://github.com/omPatil3690/nlp_proj.git',
+  },
   {
     title: 'AI-Resume Builder (2025)',
     description: 'Built and deployed a full-stack AI-powered resume builder with live preview, shareable links, and multi-template support (5+ templates, 10+ themes).',

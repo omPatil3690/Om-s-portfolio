@@ -53,6 +53,16 @@ export default function SectionMiniProjects() {
                 <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                   {p.description}
                 </p>
+                {p.highlights && p.highlights.length > 0 && (
+                  <ul className="mt-2 space-y-1">
+                    {p.highlights.map((item, idx) => (
+                      <li key={idx} className="flex gap-1.5 text-[11px] text-slate-300/90 leading-relaxed">
+                        <span className="text-amber-400 font-mono flex-shrink-0">▸</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               {(p.demo || p.github) && (
